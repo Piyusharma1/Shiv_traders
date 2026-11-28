@@ -1,0 +1,6 @@
+# Ignore everything in d:\Shiv Traders except the catalog website files
+*
+!.gitignore
+!index.html
+!photos/
+!photos/**
