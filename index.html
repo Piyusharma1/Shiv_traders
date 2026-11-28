@@ -454,6 +454,10 @@
       margin-bottom: 10px;
     }
 
+    #modalVariants:not(:empty) {
+      margin-bottom: 20px;
+    }
+
     .variant-list {
       display: flex;
       flex-wrap: wrap;
@@ -478,7 +482,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .variant-table th,
@@ -687,13 +691,13 @@
       { name: "Lexur Capacitor", category: "Capacitors", image: "photos/CAPACITORS/STARTING CAPACITOR (CD 60) 2.webp", note: "", variants: ["2.50 MFD Dry Premium", "90 MFD (Capreme)"], table: { headers: ["MFD", "Sub. Eco", "Sub. Panel", "Run Eco", "Motor"], rows: [["2.50", "—", "Dry", "—", "Oil"], ["3.15", "—", "Dry", "—", "Oil"], ["4", "—", "—", "—", "✓"], ["6", "—", "—", "—", "✓"], ["8", "—", "—", "✓", "✓"], ["10", "—", "—", "✓", "✓"], ["12.5", "—", "—", "✓", "✓"], ["15", "—", "—", "✓", "✓"], ["20", "—", "—", "✓", "✓"], ["25", "—", "✓", "✓", "✓"], ["30", "—", "—", "✓", "✓"], ["36", "✓", "✓", "✓", "✓"], ["40", "—", "—", "✓", "✓"], ["45", "—", "—", "✓", "✓"], ["50", "✓", "✓", "✓", "✓"], ["60", "—", "✓", "—", "✓"], ["72", "✓", "✓", "—", "✓"]] } },
 
       // ── Connection Plate (4) ──
-      { name: "Connection Plate (Brass / Heavy)", category: "Connection Plate", image: "photos/CONNECTION PLATE/FEMALE CONNECTION PLATE.webp", note: "", variants: ["5 Point (H) Brass", "5 Point (H) M.S.", "3 Point Brass", "5 Point"] },
-      { name: "Connection Plate Lite Open", category: "Connection Plate", image: "photos/CONNECTION PLATE/MALE CONNECTION PLATE.webp", note: "", variants: ["5 Point (H)", "5 Point (M)", "5 Point (L)", "2 Point", "3 Point", "3 Point (63 AMP)"] },
-      { name: "Connection Plate Heavy Close", category: "Connection Plate", image: "photos/CONNECTION PLATE/3 PHASE CONNECTION PLATE (SINGLE).webp", note: "", variants: ["6 Point (Close)", "5 Point (Heavy)", "3 Point", "2 Point"] },
-      { name: "Connection Plate Heavy Open", category: "Connection Plate", image: "photos/CONNECTION PLATE/3 PHASE CONNECTION PLATE (DOUBLE).webp", note: "", variants: ["2 Point", "3 Point", "3 Point (63 AMP)"] },
+      { name: "Connection Plate (Brass / Heavy)", category: "Connection Plate", image: "photos/CONNECTION PLATE/FEMALE CONNECTION PLATE.webp", note: "", variants: ["5 Point Connection Plate (Heavy)", "5 Point Connection Plate (Medium)", "5 Point Connection Plate (Lite)", "2 Point Connection Plate", "3 Point Connection Plate", "3 Point Connection Plate (63 AMP)"] },
+      { name: "Connection Plate Lite Open", category: "Connection Plate", image: "photos/CONNECTION PLATE/MALE CONNECTION PLATE.webp", note: "", variants: ["5 Point Connection Plate (Open)"] },
+      { name: "Connection Plate Heavy Close", category: "Connection Plate", image: "photos/CONNECTION PLATE/3 PHASE CONNECTION PLATE (SINGLE).webp", note: "", variants: ["6 Point Connection Plate (Close)", "5 Point Connection Plate (Heavy)", "3 Point Connection Plate", "2 Point Connection Plate"] },
+      { name: "Connection Plate Heavy Open", category: "Connection Plate", image: "photos/CONNECTION PLATE/3 PHASE CONNECTION PLATE (DOUBLE).webp", note: "", variants: ["5 Point Connection Plate Brass (Heavy)", "5 Point Connection Plate M.S. (Heavy)", "3 Point Connection Plate Brass"] },
 
       // ── Contactor (3) ──
-      { name: "4 Pole Contector", category: "Contactor", image: "photos/CONTACTOR/HAVELLS CONTACTOR.webp", note: "", variants: ["40 AMP", "25 AMP", "4 Pole Patti Set", "4 Pole Coil", "4 Pole Contactor Fiber Patti"] },
+      { name: "4 Pole Contector", category: "Contactor", image: "photos/CONTACTOR/HAVELLS CONTACTOR.webp", note: "", variants: ["4 POLE CONTECTOR (40AMP)", "4 POLE CONTECTOR (25AMP)", "4 Pole Contactor Fiber Patti", "4 POLE PATTI SET", "4 POLE COIL"] },
       { name: "2 Pole Contector", category: "Contactor", image: "photos/CONTACTOR/HAVELLS CONTACTOR 2.webp", note: "", variants: ["2 Pole Heavy (16A)", "2 Pole Heavy (25A)", "3 Pole Heavy (40A)", "2 Pole Patti Set", "2 Pole Coil", "2 Pole Contactor Fiber Patti"] },
       { name: "Contector Coil", category: "Contactor", image: "photos/CONTACTOR/L&T CONTACTOR.webp", note: "", variants: ["4 Pole Coil", "2 Pole Coil"] },
 
@@ -705,7 +709,7 @@
 
       // ── LK (11) ──
       { name: "Heavy Patti Set", category: "LK", image: "photos/LK/PATTI KIT.webp", note: "", variants: ["Heavy Patti Set"] },
-      { name: "No Volt Coil", category: "LK", image: "photos/LK/LK KIT.webp", note: "", variants: ["220/440 Volt Coil", "220/440 Volt Coil (Molding)"] },
+      { name: "No Volt Coil", category: "LK", image: "photos/LK/LK KIT.webp", note: "", variants: ["220/440 Volt Coil", "180/240 Volt Coil", "220/440 Volt Coil (Molding)", "180/240 Volt Coil (Molding)"] },
       { name: "Clutch", category: "LK", image: "photos/LK/LK COIL.webp", note: "", variants: ["Heavy Clutch", "A.E.W (Crompton) Clutch", "G.N.I Clutch"] },
       { name: "Relay", category: "LK", image: "photos/LK/OVERLOAD RELAY.webp", note: "", variants: ["21-32 Relay (L.K.)", "13-21 Relay (L.K.)", "9-14 Relay (L.K.)", "6-10 Relay (L.K.)"] },
       { name: "Clutch Plate", category: "LK", image: "photos/LK/PRESSURE SWITCH.webp", note: "", variants: ["Heavy Clutch Plate (GNI)", "Crompton Clutch Plate", "A.E.W Clutch Plate (Heavy)", "Sahil Clutch Plate (Heavy)"] },
@@ -744,9 +748,9 @@
       { name: "Patti Fan", category: "Other", image: "photos/OTHER/PUMP CASING.webp", note: "", variants: ["0.5 HP Patti Fan (L)", "0.5 HP Patti Fan (H)"] },
       { name: "Fan Cover", category: "Other", image: "photos/OTHER/IMPELLER.webp", note: "", variants: ["Metal: 0.25 HP, 0.50 HP, 1.00 HP", "Fiber Red (H): 0.25 HP, 0.50 HP", "Fiber Black (L): 0.25 HP, 0.50 HP", "Fan Cover Screw (75PC)"] },
       { name: "Lock", category: "Other", image: "photos/OTHER/CT COIL.webp", note: "", variants: ["12mm", "16mm", "18mm", "19mm", "20mm", "22mm", "25mm"] },
-      { name: "Key", category: "Other", image: "", note: "", variants: ["0.5 HP Key (100PC)", "1.0 HP Key (100PC)", "Half Round Key (100PC)"] },
+      { name: "Key", category: "Other", image: "photos/OTHER/KEY.webp", note: "", variants: ["0.5 HP Key (100PC)", "1.0 HP Key (100PC)", "Half Round Key (100PC)"] },
       { name: "Screw Bolt", category: "Other", image: "", note: "", variants: ["100 PC"] },
-      { name: "Indicator", category: "Other", image: "", note: "" },
+      { name: "Indicator", category: "Other", image: "photos/OTHER/INDICATOR.webp", note: "" },
       { name: "On/Off Switch", category: "Other", image: "", note: "" },
 
       // ── Starter (4) ──
