@@ -6,6 +6,7 @@
 !products.json
 !schema.sql
 !wrangler.toml
+!_worker.js
 !functions/
 !functions/**
 !photos/

@@ -1,8 +1,7 @@
 name = "shiv-traders"
-pages_build_output_dir = "."
+main = "_worker.js"
 compatibility_date = "2026-01-01"
 
-[[d1_databases]]
-binding = "DB"
-database_name = "shiv_traders_db"
-database_id = "YOUR_D1_DATABASE_ID"
+[assets]
+directory = "."
+binding = "ASSETS"
