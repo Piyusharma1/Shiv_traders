@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS products (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  category TEXT NOT NULL,
+  image TEXT DEFAULT '',
+  note TEXT DEFAULT '',
+  variants TEXT DEFAULT '[]',
+  tables TEXT DEFAULT '[]',
+  sort_order INTEGER NOT NULL DEFAULT 0
+);

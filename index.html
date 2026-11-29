@@ -9,7 +9,7 @@
     content="Shiv Traders Latur — starters, coils, capacitors, contactors, meters, flanges and pump spares. Browse our full catalog and enquire on WhatsApp.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     /* ── Reset & Base ───────────────────────────────────── */
     *,
@@ -26,9 +26,9 @@
       --text: #1a1a1a;
       --text-muted: #6b6b6b;
       --border: #e5e5e5;
-      --accent: #3c096c;
-      --accent-hover: #3c096c;
-      --accent-light: #f3e8ff;
+      --accent: #de0a2e;
+      --accent-hover: #b80826;
+      --accent-light: #fef2f4;
       --radius: 6px;
       --max-w: 1120px;
       --header-h: 0px;
@@ -43,14 +43,14 @@
         --text: #e5e5e5;
         --text-muted: #999999;
         --border: #2a2a2a;
-
-        --accent-hover: #3c096c;
-        --accent-light: #1a0633;
+        --accent: #de0a2e;
+        --accent-hover: #b80826;
+        --accent-light: #2b060d;
       }
 
       .variant-table .yes,
       .empty-clear-btn {
-        color: #c77dff;
+        color: #ff4d6a;
       }
     }
 
@@ -99,7 +99,7 @@
     }
 
     .brand-logo {
-      height: 40px;
+      height: 50px;
       width: auto;
       flex-shrink: 0;
       object-fit: contain;
@@ -112,20 +112,22 @@
     }
 
     .brand-name {
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.3px;
-      line-height: 1.15;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      line-height: 1.1;
       color: var(--text);
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 400;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-top: 2px;
     }
 
     .header-actions {
@@ -175,12 +177,24 @@
     }
 
     @media (max-width: 600px) {
+      .header-top {
+        margin-bottom: 12px;
+      }
+
+      .brand {
+        gap: 10px;
+      }
+
       .brand-logo {
-        height: 32px;
+        height: 40px;
       }
 
       .brand-name {
-        font-size: 19px;
+        font-size: 22px;
+      }
+
+      .brand-sub {
+        font-size: 12px;
       }
 
       .header-btn span {
@@ -188,7 +202,10 @@
       }
 
       .header-btn {
+        min-width: 40px;
+        min-height: 40px;
         padding: 8px 10px;
+        justify-content: center;
       }
     }
 
@@ -213,7 +230,7 @@
       width: 100%;
       padding: 10px 40px 10px 38px;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 16px;
       color: var(--text);
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -344,24 +361,88 @@
     @media (max-width: 600px) {
       .product-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        gap: 10px;
       }
 
       .header-inner {
-        padding: 12px 16px 0;
+        padding: 10px 14px 12px;
       }
 
       .grid-wrap {
-        padding: 0 16px 32px;
+        padding: 0 14px 32px;
       }
 
       .product-count {
-        padding: 12px 16px 6px;
+        padding: 10px 14px 6px;
       }
 
-      .brand-name {
-        font-size: 20px;
+      .division-heading {
+        font-size: 15px;
+        padding: 10px 0 6px;
       }
+
+      .card-img {
+        padding: 4px;
+      }
+
+      .modal-overlay {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal {
+        max-width: 100%;
+        max-height: 92dvh;
+        border-radius: 14px 14px 0 0;
+      }
+
+      .modal-close {
+        width: 38px;
+        height: 38px;
+      }
+
+      .modal-body {
+        padding: 16px 14px calc(16px + env(safe-area-inset-bottom));
+      }
+
+      .modal-actions {
+        gap: 8px;
+      }
+
+      .btn {
+        min-height: 46px;
+        font-size: 15px;
+      }
+    }
+
+    .product-card,
+    .btn,
+    .header-btn,
+    .modal-close {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--accent);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .back-to-top.show {
+      display: flex;
     }
 
     .product-card {
@@ -761,6 +842,9 @@
     </div>
   </div>
 
+  <!-- ═══ Back to Top ═══ -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">&uarr;</button>
+
   <!-- ═══ Footer ═══ -->
   <footer class="footer">
     <strong>Shiv Traders</strong> &middot; Latur, Maharashtra<br>
@@ -847,7 +931,10 @@
       // 3. Running & Starting Capacitors
       // ═══════════════════════════════════════════════════════
 
-      { name: "Lexur Capacitor", category: "Running & Starting Capacitors", image: "photos/CAPACITORS/STARTING CAPACITOR (CD 60) 2.webp", note: "", variants: ["2.50 MFD Dry Premium", "90 MFD (Capreme)"], table: { headers: ["MFD", "Sub. Eco", "Sub. Panel", "Run Eco", "Motor"], rows: [["2.50", "—", "Dry", "—", "Oil"], ["3.15", "—", "Dry", "—", "Oil"], ["4", "—", "—", "—", "✓"], ["6", "—", "—", "—", "✓"], ["8", "—", "—", "✓", "✓"], ["10", "—", "—", "✓", "✓"], ["12.5", "—", "—", "✓", "✓"], ["15", "—", "—", "✓", "✓"], ["20", "—", "—", "✓", "✓"], ["25", "—", "✓", "✓", "✓"], ["30", "—", "—", "✓", "✓"], ["36", "✓", "✓", "✓", "✓"], ["40", "—", "—", "✓", "✓"], ["45", "—", "—", "✓", "✓"], ["50", "✓", "✓", "✓", "✓"], ["60", "—", "✓", "—", "✓"], ["72", "✓", "✓", "—", "✓"]] } },
+      { name: "Lexur Capacitor", category: "Running & Starting Capacitors", image: "photos/CAPACITORS/STARTING CAPACITOR (CD 60) 2.webp", note: "", variants: ["90 MFD (Capreme)"], tables: [
+        { title: "2.50 & 3.15 MFD", headers: ["MFD", "Dry", "Oil", "Premium"], rows: [["2.50", "✓", "✓", "✓"], ["3.15", "✓", "✓", "—"]] },
+        { title: "4 – 72 MFD", headers: ["MFD", "Sub. Eco", "Sub. Panel", "Run Eco", "Motor"], rows: [["4", "—", "—", "—", "✓"], ["6", "—", "—", "—", "✓"], ["8", "—", "—", "✓", "✓"], ["10", "—", "—", "✓", "✓"], ["12.5", "—", "—", "✓", "✓"], ["15", "—", "—", "✓", "✓"], ["20", "—", "—", "✓", "✓"], ["25", "—", "✓", "✓", "✓"], ["30", "—", "—", "✓", "✓"], ["36", "✓", "✓", "✓", "✓"], ["40", "—", "—", "✓", "✓"], ["45", "—", "—", "✓", "✓"], ["50", "✓", "✓", "✓", "✓"], ["60", "—", "✓", "—", "✓"], ["72", "✓", "✓", "—", "✓"]] }
+      ] },
       { name: "Shiv Starting Capacitor", category: "Running & Starting Capacitors", image: "photos/CAPACITORS/FAN CAPACITOR.webp", note: "", variants: ["40-60 (220V)", "60-80 (220V)", "80-100 (220V)", "100-120 (220V)", "120-150 (440V / 220V)", "150-200 (440V / 220V)", "200-250 (440V / 220V)", "250-300 (220V)", "300-400 (220V)", "350-400 (220V)", "400-500 (220V)"] },
       { name: "Tesq Box Capacitor", category: "Running & Starting Capacitors", image: "photos/CAPACITORS/STARTING CAPACITOR (CD 60).webp", note: "", variants: ["72 M.F.D.", "108 M.F.D.", "120 M.F.D.", "144 M.F.D.", "180 M.F.D.", "216 M.F.D."] },
 
@@ -977,20 +1064,23 @@
         ? `<img class="modal-img" src="${esc(p.image)}" alt="${esc(p.name)}">`
         : `<span class="card-placeholder">${esc(p.name)}</span>`;
 
-      // Build variants list / table (no prices)
+      // Build variants list / tables (no prices)
       let variantsHtml = "";
-      if (p.table) {
-        variantsHtml += `<div class="modal-variants-title">Available Sizes</div>`;
-        variantsHtml += `<table class="variant-table"><thead><tr>${p.table.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>`;
-        variantsHtml += p.table.rows.map(row => `<tr>${row.map((cell, ci) => {
-          if (ci === 0) return `<td>${esc(cell)}</td>`;
-          if (cell === "—") return `<td class="no">—</td>`;
-          return `<td class="yes">${esc(cell)}</td>`;
-        }).join("")}</tr>`).join("");
-        variantsHtml += `</tbody></table>`;
+      const tables = p.tables || (p.table ? [p.table] : []);
+      if (tables.length) {
+        tables.forEach(t => {
+          variantsHtml += `<div class="modal-variants-title">${esc(t.title || "Available Sizes")}</div>`;
+          variantsHtml += `<table class="variant-table"><thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>`;
+          variantsHtml += t.rows.map(row => `<tr>${row.map((cell, ci) => {
+            if (ci === 0) return `<td>${esc(cell)}</td>`;
+            if (cell === "—") return `<td class="no">—</td>`;
+            return `<td class="yes">${esc(cell)}</td>`;
+          }).join("")}</tr>`).join("");
+          variantsHtml += `</tbody></table>`;
+        });
       }
       if (p.variants && p.variants.length) {
-        if (!p.table) variantsHtml += `<div class="modal-variants-title">Available Sizes / Variants</div>`;
+        if (!tables.length) variantsHtml += `<div class="modal-variants-title">Available Sizes / Variants</div>`;
         variantsHtml += `<div class="variant-list">${p.variants.map(v => `<span class="variant-tag">${esc(v)}</span>`).join("")}</div>`;
       }
       modalVariants.innerHTML = variantsHtml;
@@ -1009,21 +1099,31 @@
       Call</a>`;
       }
       modalActions.innerHTML = actions;
-      modalBody.style.display = (actions || p.table || (p.variants && p.variants.length)) ? "" : "none";
+      modalBody.style.display = (actions || tables.length || (p.variants && p.variants.length)) ? "" : "none";
 
+      if (!modalOverlay.classList.contains("open")) {
+        history.pushState({ modalOpen: true }, "");
+      }
       modalOverlay.classList.add("open");
       document.body.style.overflow = "hidden";
       modalClose.focus();
     }
 
-    function closeModal() {
+    function closeModal(fromPopState = false) {
+      if (!modalOverlay.classList.contains("open")) return;
       modalOverlay.classList.remove("open");
       document.body.style.overflow = "";
+      if (!fromPopState && history.state && history.state.modalOpen) {
+        history.back();
+      }
     }
 
-    modalClose.addEventListener("click", closeModal);
-    modalOverlay.addEventListener("click", e => { if (e.target === modalOverlay) closeModal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && modalOverlay.classList.contains("open")) closeModal(); });
+    modalClose.addEventListener("click", () => closeModal(false));
+    modalOverlay.addEventListener("click", e => { if (e.target === modalOverlay) closeModal(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && modalOverlay.classList.contains("open")) closeModal(false); });
+    window.addEventListener("popstate", () => {
+      if (modalOverlay.classList.contains("open")) closeModal(true);
+    });
 
     // ── Search ──
     searchInput.addEventListener("input", () => {
@@ -1049,11 +1149,6 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.56 4.136 1.536 5.872L0 24l6.305-1.654A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.955 0-3.834-.53-5.478-1.533l-.393-.234-4.073 1.068 1.086-3.965-.256-.407A9.78 9.78 0 012.182 12c0-5.414 4.404-9.818 9.818-9.818S21.818 6.586 21.818 12 17.414 21.818 12 21.818z"/></svg>
           <span>WhatsApp</span></a>`;
       }
-      if (CONFIG.phone) {
-        h += `<a class="header-btn header-btn-call" href="tel:${CONFIG.phone.replace(/\s/g, '')}" aria-label="Call">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          <span>Call</span></a>`;
-      }
       headerActions.innerHTML = h;
 
       const parts = [];
@@ -1073,17 +1168,41 @@
     render();
     updateContact();
 
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("show", window.scrollY > 350);
+    }, { passive: true });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
     if (location.protocol !== "file:") {
-      fetch("products.json?t=" + Date.now(), { cache: "no-store" })
-        .then(r => r.ok ? r.json() : null)
-        .then(data => {
-          if (data && Array.isArray(data.products)) {
-            if (Array.isArray(data.categories)) CATEGORIES = data.categories;
-            PRODUCTS = data.products;
-            render();
+      (async () => {
+        try {
+          const r = await fetch("/api/products", { cache: "no-store" });
+          if (r.ok) {
+            const data = await r.json();
+            if (data && Array.isArray(data.products) && data.products.length > 0) {
+              if (Array.isArray(data.categories)) CATEGORIES = data.categories;
+              PRODUCTS = data.products;
+              render();
+              return;
+            }
           }
-        })
-        .catch(() => {});
+        } catch (_) {}
+
+        try {
+          const r = await fetch("products.json?t=" + Date.now(), { cache: "no-store" });
+          if (r.ok) {
+            const data = await r.json();
+            if (data && Array.isArray(data.products)) {
+              if (Array.isArray(data.categories)) CATEGORIES = data.categories;
+              PRODUCTS = data.products;
+              render();
+            }
+          }
+        } catch (_) {}
+      })();
     }
   </script>
 </body>
