@@ -1177,32 +1177,16 @@
     });
 
     if (location.protocol !== "file:") {
-      (async () => {
-        try {
-          const r = await fetch("/api/products", { cache: "no-store" });
-          if (r.ok) {
-            const data = await r.json();
-            if (data && Array.isArray(data.products) && data.products.length > 0) {
-              if (Array.isArray(data.categories)) CATEGORIES = data.categories;
-              PRODUCTS = data.products;
-              render();
-              return;
-            }
+      fetch("products.json?t=" + Date.now(), { cache: "no-store" })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (data && Array.isArray(data.products)) {
+            if (Array.isArray(data.categories)) CATEGORIES = data.categories;
+            PRODUCTS = data.products;
+            render();
           }
-        } catch (_) {}
-
-        try {
-          const r = await fetch("products.json?t=" + Date.now(), { cache: "no-store" });
-          if (r.ok) {
-            const data = await r.json();
-            if (data && Array.isArray(data.products)) {
-              if (Array.isArray(data.categories)) CATEGORIES = data.categories;
-              PRODUCTS = data.products;
-              render();
-            }
-          }
-        } catch (_) {}
-      })();
+        })
+        .catch(() => {});
     }
   </script>
 </body>

@@ -4,11 +4,6 @@
 !index.html
 !admin.html
 !products.json
-!schema.sql
-!wrangler.toml
-!_worker.js
-!functions/
-!functions/**
 !photos/
 !photos/**
 
