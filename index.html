@@ -26,9 +26,9 @@
       --text: #1a1a1a;
       --text-muted: #6b6b6b;
       --border: #e5e5e5;
-      --accent: #16a34a;
-      --accent-hover: #15803d;
-      --accent-light: #f0fdf4;
+      --accent: #3c096c;
+      --accent-hover: #3c096c;
+      --accent-light: #f3e8ff;
       --radius: 6px;
       --max-w: 1120px;
       --header-h: 0px;
@@ -43,9 +43,14 @@
         --text: #e5e5e5;
         --text-muted: #999999;
         --border: #2a2a2a;
-        --accent: #22c55e;
-        --accent-hover: #16a34a;
-        --accent-light: #0a1f0e;
+
+        --accent-hover: #3c096c;
+        --accent-light: #1a0633;
+      }
+
+      .variant-table .yes,
+      .empty-clear-btn {
+        color: #c77dff;
       }
     }
 
@@ -68,39 +73,129 @@
       top: 0;
       z-index: 100;
       background: var(--bg);
+      border-top: 3px solid var(--accent);
       border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 16px 20px 0;
+      padding: 14px 20px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .brand {
       display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 14px;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
     .brand-name {
       font-size: 22px;
       font-weight: 600;
       letter-spacing: -0.3px;
+      line-height: 1.15;
       color: var(--text);
     }
 
-    .brand-city {
-      font-size: 13px;
+    .brand-sub {
+      font-size: 12px;
       font-weight: 400;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .header-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .header-btn-wa {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .header-btn-wa:hover {
+      background: #15803d;
+    }
+
+    .header-btn-call {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .header-btn-call:hover {
+      border-color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .brand-logo {
+        height: 32px;
+      }
+
+      .brand-name {
+        font-size: 19px;
+      }
+
+      .header-btn span {
+        display: none;
+      }
+
+      .header-btn {
+        padding: 8px 10px;
+      }
     }
 
     /* ── Search ─────────────────────────────────────────── */
     .search-wrap {
       position: relative;
-      margin-bottom: 12px;
+      margin-bottom: 0;
     }
 
     .search-icon {
@@ -223,6 +318,21 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
+    }
+
+    .division-heading {
+      grid-column: 1 / -1;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 12px 0 6px;
+      border-bottom: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .division-heading:first-child {
+      margin-top: 0;
+      padding-top: 4px;
     }
 
     @media (max-width: 900px) {
@@ -536,12 +646,12 @@
     }
 
     .btn-whatsapp {
-      background: var(--accent);
+      background: #16a34a;
       color: #fff;
     }
 
     .btn-whatsapp:hover {
-      background: var(--accent-hover);
+      background: #15803d;
     }
 
     .btn-call {
@@ -607,9 +717,15 @@
   <!-- ═══ Header ═══ -->
   <header class="header" id="header">
     <div class="header-inner">
-      <div class="brand">
-        <span class="brand-name">Shiv Traders</span>
-        <span class="brand-city">Latur</span>
+      <div class="header-top">
+        <div class="brand">
+          <img class="brand-logo" src="photos/logo.png" alt="Shiv Traders logo">
+          <div class="brand-text">
+            <span class="brand-name">Shiv Traders</span>
+            <span class="brand-sub">Electrical &amp; Pump Spares &middot; Latur</span>
+          </div>
+        </div>
+        <div class="header-actions" id="headerActions"></div>
       </div>
 
       <div class="search-wrap">
@@ -622,8 +738,6 @@
           aria-label="Search products">
         <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">&times;</button>
       </div>
-
-      <nav class="cat-bar" id="catBar" aria-label="Product categories"></nav>
     </div>
   </header>
 
@@ -671,108 +785,114 @@
        image path is relative to this HTML file.
        ═══════════════════════════════════════════════════════ */
     const PRODUCTS = [
-      // ── Auto Switch (2) ──
-      { name: "Auto Switch", category: "Auto Switch", image: "photos/AUTO SWITCH/AUTO SWITCH.jpg", note: "" },
-      { name: "Skylet Mini Auto Switch", category: "Auto Switch", image: "photos/AUTO SWITCH/mini auto switch.jpg", note: "", variants: ["1 Min.", "3 Min.", "5 Min.", "Adjustable 1 Min to 5 Min."] },
+      // ═══════════════════════════════════════════════════════
+      // 1. MINI PUMP SPARE PARTS
+      // ═══════════════════════════════════════════════════════
+      { name: "Connection Box (1.00 HP)", category: "Mini Pump Spare Parts", image: "photos/CAPACITORS/RUNNING CAPACITOR (ALUMINIUM).webp", note: "", variants: ["1.00 HP Capacitor Connection Box"] },
+      { name: "Connection Box 2", category: "Mini Pump Spare Parts", image: "photos/CAPACITORS/RUNNING CAPACITOR (PLASTIC).webp", note: "", variants: ["0.50 HP Capacitor Connection Box"] },
+      { name: "Flance Set", category: "Mini Pump Spare Parts", image: "photos/FLANCE/CI FLANCE.webp", note: "", variants: ["1.00 HP Flance (1 Set)", "0.50 HP Flance (1 Set)", "0.50 HP Flance Section (1 Pcs)", "0.25 HP Flance (1 Set)", "0.50 HP Mini Marvel (1 Set)", "0.50 HP Fisher (1 Set)", "Flance Body Screw 1\"", "Flance Body Screw 1*1/4\""] },
+      { name: "Adjustable Flance Set", category: "Mini Pump Spare Parts", image: "photos/FLANCE/GI FLANCE.webp", note: "", variants: ["0.50 HP (Adjustable) (1 Set)"] },
+      { name: "N.R.V", category: "Mini Pump Spare Parts", image: "photos/FLANCE/PIPE FLANCE.webp", note: "", variants: ["0.25 HP N.R.V.", "0.50 HP N.R.V.", "1.00 HP N.R.V.", "Mini Marvel", "Fisher N.R.V.", "(H) 0.50 HP N.R.V", "N.R.V. (Washer)"] },
+      { name: "Adjustable N.R.V", category: "Mini Pump Spare Parts", image: "photos/FLANCE/WELDING FLANCE.webp", note: "", variants: ["0.50 HP N.R.V (Adjustable)"] },
+      { name: "Mechanic Seals", category: "Mini Pump Spare Parts", image: "photos/OTHER/SLEEVE (CERAMIC).webp", note: "", variants: ["12mm open / close / below (Diamond, Pink, Gandhi)", "14mm open / close (Pink)", "16mm open / close (Pink)", "18mm open / close (Pink)", "19mm open / close (Pink)", "24mm open / close", "25mm open / close", "25mm (anson)"] },
+      { name: "Pump Impeller", category: "Mini Pump Spare Parts", image: "photos/OTHER/WINDING WIRE.webp", note: "", variants: ["50/8 Key", "55/10 Key", "57/8 Heavy Key", "60/6.5 Lite/Heavy Key", "60/8 Heavy Key", "60/6.5 L.E.W (U/N)", "60/6.5 (U) Kirloskar", "63/7.5 Heavy Key", "65/7.5 Lite/Heavy Key", "65/8 Heavy Key", "65/8 L.E.W (U/N)", "65/7.5 (U) Kirloskar", "66/10 Heavy Key (Anco)", "68/8 Heavy Key", "68/8 L.E.W (U/N)", "68/10 L.E.W (U) Kirloskar", "70/8 Lite/Heavy Key", "70/8 L.E.W (U/N)", "72/8 Lite Key", "72/8 L.E.W (U/N)", "75/10.5 Lite Key", "75/10.5 L.E.W (U/N)", "80/9 Lite/Heavy Key", "80/9 L.E.W (U/N)", "85/10/12 Heavy Key", "85/10/16 Heavy Key", "90/10/16 Heavy Key", "Small Bosh: 60/6.5, 60/8, 65/6, 65/8, 68/8, 70/8, 72/8, 80/8 LEW"] },
+      { name: "Stude", category: "Mini Pump Spare Parts", image: "photos/OTHER/BEARING.webp", note: "", variants: ["5\" (100 PC)", "5.5\" (100 PC)", "6\" (100 PC)", "6.5\" (100 PC)", "7\" (100 PC)", "7.5\" (100 PC)", "8\" (100 PC)", "8.5\" (100 PC)", "9\" (100 PC)", "9.5\" (100 PC)", "10\" (100 PC)"] },
+      { name: "Body Screw", category: "Mini Pump Spare Parts", image: "photos/OTHER/THERMAL RELAY.webp", note: "", variants: ["25mm (50pcs, 8 Num)", "30mm (50pcs, 8/10 Num)", "35mm (50pcs, 8/10 Num)", "40mm (50pcs, 8 Num)", "45mm (50pcs, 8 Num)", "50mm (50pcs, 8/10 Num)"] },
+      { name: "P.V.C. Fan", category: "Mini Pump Spare Parts", image: "photos/OTHER/SHAFT (SS).webp", note: "", variants: ["10mm (Lite / Heavy)", "12mm (Lite / Heavy)", "14mm (Lite / Heavy)", "16mm (Lite / Heavy)"] },
+      { name: "Patti Fan", category: "Mini Pump Spare Parts", image: "photos/OTHER/PUMP CASING.webp", note: "", variants: ["0.5 HP Patti Fan (L)", "0.5 HP Patti Fan (H)"] },
+      { name: "Fan Cover", category: "Mini Pump Spare Parts", image: "photos/OTHER/IMPELLER.webp", note: "", variants: ["Metal: 0.25 HP, 0.50 HP, 1.00 HP", "Fiber Red (H): 0.25 HP, 0.50 HP", "Fiber Black (L): 0.25 HP, 0.50 HP", "Fan Cover Screw (75PC)"] },
+      { name: "Fan Cover Screw", category: "Mini Pump Spare Parts", image: "photos/OTHER/fan cover screw.webp", note: "", variants: [] },
+      { name: "Bend & Nipple", category: "Mini Pump Spare Parts", image: "photos/OTHER/PUMP BUSH.webp", note: "", variants: ["Hose Nepple (H) 85g", "Group Bend (H) 115g", "Group Bend (H) 150g", "Group Bend (H) 190g"] },
+      { name: "Air Nut & Washer", category: "Mini Pump Spare Parts", image: "photos/OTHER/SLEEVE (SS).webp", note: "", variants: ["0.5 HP Air Nut", "1.0 HP Air Nut", "0.5 HP Washer (100PC)", "1.0 HP Washer (100PC)"] },
+      { name: "O Ring", category: "Mini Pump Spare Parts", image: "photos/OTHER/CABLE GLAND.webp", note: "", variants: ["0.25 HP O Ring (100PC)", "0.5 HP O Ring (100PC)", "1.0 HP O Ring (100PC)"] },
+      { name: "Lock", category: "Mini Pump Spare Parts", image: "photos/OTHER/CT COIL.webp", note: "", variants: ["12mm", "16mm", "18mm", "19mm", "20mm", "22mm", "25mm"] },
+      { name: "Key", category: "Mini Pump Spare Parts", image: "photos/OTHER/KEY.webp", note: "", variants: ["0.5 HP Key (100PC)", "1.0 HP Key (100PC)", "Half Round Key (100PC)"] },
 
-      // ── Buttons (6) ──
-      { name: "2 Point Round Button (Square Base)", category: "Buttons", image: "photos/BUTTONS/2 POINT SQUARE BUTTON.webp", note: "", variants: ["22.50mm Red/Green (Square, 2 Point)", "30mm Red/Green (Square, 2 Point)"] },
-      { name: "On/Off Button Green/Red", category: "Buttons", image: "photos/BUTTONS/4 POINT SQUARE BUTTON.webp", note: "", variants: ["Red on/off Button", "Green on/off Button"] },
-      { name: "Push Button Green/Red", category: "Buttons", image: "photos/BUTTONS/SQ 4 NO BUTTON.webp", note: "", variants: ["Push Button (Red)", "Push Button (Green)", "3 Phase Switch (Red/Green)"] },
-      { name: "2 Point Round Button", category: "Buttons", image: "photos/BUTTONS/ROUND 2 POINT BUTTON.webp", note: "", variants: ["22.50mm Red/Green (Round, 2 Point)", "30mm Red/Green (Round, 2 Point)"] },
-      { name: "4 Point Round Button (Yellow/Red)", category: "Buttons", image: "photos/BUTTONS/ROUND 4 POINT BUTTON.webp", note: "", variants: ["22.50mm Red/Green (Round, 4 Point)", "30mm Red/Green (Round, 4 Point)"] },
-      { name: "Red/Green On/Off Switch", category: "Buttons", image: "photos/BUTTONS/4 POINT ROUND BUTTON.jpg", note: "", variants: ["22.50mm Red/Green (Round, 4 Point)", "30mm Red/Green (Round, 4 Point)"] },
+      // ═══════════════════════════════════════════════════════
+      // 2. STARTER SPARE PARTS
+      // ═══════════════════════════════════════════════════════
+      { name: "2 Point Round Button (Square Base)", category: "Starter Spare Parts", image: "photos/BUTTONS/2 POINT SQUARE BUTTON.webp", note: "", variants: ["22.50mm Red/Green (Square, 2 Point)", "30mm Red/Green (Square, 2 Point)"] },
+      { name: "Red/Green On/Off Switch", category: "Starter Spare Parts", image: "photos/BUTTONS/4 POINT ROUND BUTTON.webp", note: "", variants: ["22.50mm Red/Green (Round, 4 Point)", "30mm Red/Green (Round, 4 Point)"] },
+      { name: "On/Off Button Green/Red", category: "Starter Spare Parts", image: "photos/BUTTONS/4 POINT SQUARE BUTTON.webp", note: "", variants: ["Red on/off Button", "Green on/off Button"] },
+      { name: "Push Button Green/Red", category: "Starter Spare Parts", image: "photos/BUTTONS/SQ 4 NO BUTTON.webp", note: "", variants: ["Push Button (Red)", "Push Button (Green)", "3 Phase Switch (Red/Green)"] },
+      { name: "2 Point Round Button", category: "Starter Spare Parts", image: "photos/BUTTONS/ROUND 2 POINT BUTTON.webp", note: "", variants: ["22.50mm Red/Green (Round, 2 Point)", "30mm Red/Green (Round, 2 Point)"] },
+      { name: "4 Point Round Button (Yellow/Red)", category: "Starter Spare Parts", image: "photos/BUTTONS/ROUND 4 POINT BUTTON.webp", note: "", variants: ["22.50mm Red/Green (Round, 4 Point)", "30mm Red/Green (Round, 4 Point)"] },
+      { name: "On/Off Switch", category: "Starter Spare Parts", image: "photos/BUTTONS/on of switch.webp", note: "" },
+      { name: "Indicator", category: "Starter Spare Parts", image: "photos/OTHER/INDICATOR.webp", note: "" },
+      { name: "Connection Plate (Brass / Heavy)", category: "Starter Spare Parts", image: "photos/CONNECTION PLATE/FEMALE CONNECTION PLATE.webp", note: "", variants: ["5 Point Connection Plate (Heavy)", "5 Point Connection Plate (Medium)", "5 Point Connection Plate (Lite)", "2 Point Connection Plate", "3 Point Connection Plate", "3 Point Connection Plate (63 AMP)"] },
+      { name: "Connection Plate Lite Open", category: "Starter Spare Parts", image: "photos/CONNECTION PLATE/MALE CONNECTION PLATE.webp", note: "", variants: ["5 Point Connection Plate (Open)"] },
+      { name: "Connection Plate Heavy Close", category: "Starter Spare Parts", image: "photos/CONNECTION PLATE/3 PHASE CONNECTION PLATE (SINGLE).webp", note: "", variants: ["6 Point Connection Plate (Close)", "5 Point Connection Plate (Heavy)", "3 Point Connection Plate", "2 Point Connection Plate"] },
+      { name: "Connection Plate Heavy Open", category: "Starter Spare Parts", image: "photos/CONNECTION PLATE/3 PHASE CONNECTION PLATE (DOUBLE).webp", note: "", variants: ["5 Point Connection Plate Brass (Heavy)", "5 Point Connection Plate M.S. (Heavy)", "3 Point Connection Plate Brass"] },
+      { name: "4 Pole Contector", category: "Starter Spare Parts", image: "photos/CONTACTOR/HAVELLS CONTACTOR.webp", note: "", variants: ["4 POLE CONTECTOR (40AMP)", "4 POLE CONTECTOR (25AMP)", "4 Pole Contactor Fiber Patti", "4 POLE PATTI SET", "4 POLE COIL"] },
+      { name: "2 Pole Contector", category: "Starter Spare Parts", image: "photos/CONTACTOR/HAVELLS CONTACTOR 2.webp", note: "", variants: ["2 Pole Heavy (16A)", "2 Pole Heavy (25A)", "3 Pole Heavy (40A)", "2 Pole Patti Set", "2 Pole Coil", "2 Pole Contactor Fiber Patti"] },
+      { name: "Contector Coil", category: "Starter Spare Parts", image: "photos/CONTACTOR/L&T CONTACTOR.webp", note: "", variants: ["4 Pole Coil", "2 Pole Coil"] },
+      { name: "No Volt Coil", category: "Starter Spare Parts", image: "photos/LK/LK KIT.webp", note: "", variants: ["220/440 Volt Coil", "180/240 Volt Coil", "220/440 Volt Coil (Molding)", "180/240 Volt Coil (Molding)"] },
+      { name: "Heavy Patti Set", category: "Starter Spare Parts", image: "photos/LK/PATTI KIT.webp", note: "", variants: ["Heavy Patti Set"] },
+      { name: "L Patti / I Patti", category: "Starter Spare Parts", image: "photos/OTHER/L&I PATTI.webp", note: "", variants: ["L Patti (Lite)", "L Patti (Heavy)", "I Patti (Lite)", "I Patti (Heavy)"] },
+      { name: "4 Patti Kit", category: "Starter Spare Parts", image: "photos/LK/MK COIL.webp", note: "" },
+      { name: "Heavy 4 Patti", category: "Starter Spare Parts", image: "photos/LK/PREVENTER.webp", note: "" },
+      { name: "4 Patti Spring", category: "Starter Spare Parts", image: "photos/OTHER/4 patti spring.webp", note: "" },
+      { name: "Relay", category: "Starter Spare Parts", image: "photos/LK/OVERLOAD RELAY.webp", note: "", variants: ["21-32 Relay (L.K.)", "13-21 Relay (L.K.)", "9-14 Relay (L.K.)", "6-10 Relay (L.K.)"] },
+      { name: "Relay Cap & Screw", category: "Starter Spare Parts", image: "photos/OTHER/AC SWITCH.webp", note: "", variants: ["Relay Cap Lite", "Relay Cap Heavy (Brass)", "Relay Cap Screw Lite", "Relay Cap Screw Heavy (Brass)"] },
+      { name: "Back Lite Base", category: "Starter Spare Parts", image: "photos/LK/MK KIT.webp", note: "", variants: ["Back Lite Base No. 10 Set", "Back Lite Base (Heavy / Standard)"] },
+      { name: "Shiv Volt/Amp Meter Square", category: "Starter Spare Parts", image: "photos/METERS/ENERGY METER (THREE PHASE).webp", note: "" },
+      { name: "Shiv Volt/Amp Meter Round", category: "Starter Spare Parts", image: "photos/METERS/VOLT METER.webp", note: "" },
+      { name: "Clutch", category: "Starter Spare Parts", image: "photos/LK/LK COIL.webp", note: "", variants: ["Heavy Clutch", "A.E.W (Crompton) Clutch", "G.N.I Clutch"] },
+      { name: "Clutch Plate", category: "Starter Spare Parts", image: "photos/LK/PRESSURE SWITCH.webp", note: "", variants: ["Heavy Clutch Plate (GNI)", "Crompton Clutch Plate", "A.E.W Clutch Plate (Heavy)", "Sahil Clutch Plate (Heavy)"] },
+      { name: "Base Fiber", category: "Starter Spare Parts", image: "photos/OTHER/FAN REGULATOR.webp", note: "", variants: ["100 PC"] },
 
-      // ── Capacitors (6) ──
-      { name: "Connection Box (1.00 HP)", category: "Capacitors", image: "photos/CAPACITORS/RUNNING CAPACITOR (ALUMINIUM).webp", note: "", variants: ["1.00 HP Capacitor Connection Box"] },
-      { name: "Connection Box 2", category: "Capacitors", image: "photos/CAPACITORS/RUNNING CAPACITOR (PLASTIC).webp", note: "", variants: ["0.50 HP Capacitor Connection Box"] },
-      { name: "Shiv Starting Capacitor", category: "Capacitors", image: "photos/CAPACITORS/FAN CAPACITOR.webp", note: "", variants: ["40-60 (220V)", "60-80 (220V)", "80-100 (220V)", "100-120 (220V)", "120-150 (440V / 220V)", "150-200 (440V / 220V)", "200-250 (440V / 220V)", "250-300 (220V)", "300-400 (220V)", "350-400 (220V)", "400-500 (220V)"] },
-      { name: "Tesq Box Capacitor", category: "Capacitors", image: "photos/CAPACITORS/STARTING CAPACITOR (CD 60).webp", note: "", variants: ["72 M.F.D.", "108 M.F.D.", "120 M.F.D.", "144 M.F.D.", "180 M.F.D.", "216 M.F.D."] },
-      { name: "Lexur Capacitor", category: "Capacitors", image: "photos/CAPACITORS/STARTING CAPACITOR (CD 60) 2.webp", note: "", variants: ["2.50 MFD Dry Premium", "90 MFD (Capreme)"], table: { headers: ["MFD", "Sub. Eco", "Sub. Panel", "Run Eco", "Motor"], rows: [["2.50", "—", "Dry", "—", "Oil"], ["3.15", "—", "Dry", "—", "Oil"], ["4", "—", "—", "—", "✓"], ["6", "—", "—", "—", "✓"], ["8", "—", "—", "✓", "✓"], ["10", "—", "—", "✓", "✓"], ["12.5", "—", "—", "✓", "✓"], ["15", "—", "—", "✓", "✓"], ["20", "—", "—", "✓", "✓"], ["25", "—", "✓", "✓", "✓"], ["30", "—", "—", "✓", "✓"], ["36", "✓", "✓", "✓", "✓"], ["40", "—", "—", "✓", "✓"], ["45", "—", "—", "✓", "✓"], ["50", "✓", "✓", "✓", "✓"], ["60", "—", "✓", "—", "✓"], ["72", "✓", "✓", "—", "✓"]] } },
+      { name: "Spring & PVC Rod & On-Off Patti", category: "Starter Spare Parts", image: "photos/OTHER/CEILING ROSE.webp", note: "", variants: ["Spring (100 PC)", "P.V.C. Rod (100 PC)", "On/Off Patti (100 PC)"] },
 
-      // ── Connection Plate (4) ──
-      { name: "Connection Plate (Brass / Heavy)", category: "Connection Plate", image: "photos/CONNECTION PLATE/FEMALE CONNECTION PLATE.webp", note: "", variants: ["5 Point Connection Plate (Heavy)", "5 Point Connection Plate (Medium)", "5 Point Connection Plate (Lite)", "2 Point Connection Plate", "3 Point Connection Plate", "3 Point Connection Plate (63 AMP)"] },
-      { name: "Connection Plate Lite Open", category: "Connection Plate", image: "photos/CONNECTION PLATE/MALE CONNECTION PLATE.webp", note: "", variants: ["5 Point Connection Plate (Open)"] },
-      { name: "Connection Plate Heavy Close", category: "Connection Plate", image: "photos/CONNECTION PLATE/3 PHASE CONNECTION PLATE (SINGLE).webp", note: "", variants: ["6 Point Connection Plate (Close)", "5 Point Connection Plate (Heavy)", "3 Point Connection Plate", "2 Point Connection Plate"] },
-      { name: "Connection Plate Heavy Open", category: "Connection Plate", image: "photos/CONNECTION PLATE/3 PHASE CONNECTION PLATE (DOUBLE).webp", note: "", variants: ["5 Point Connection Plate Brass (Heavy)", "5 Point Connection Plate M.S. (Heavy)", "3 Point Connection Plate Brass"] },
+      // ═══════════════════════════════════════════════════════
+      // 3. Running & Starting Capacitors
+      // ═══════════════════════════════════════════════════════
 
-      // ── Contactor (3) ──
-      { name: "4 Pole Contector", category: "Contactor", image: "photos/CONTACTOR/HAVELLS CONTACTOR.webp", note: "", variants: ["4 POLE CONTECTOR (40AMP)", "4 POLE CONTECTOR (25AMP)", "4 Pole Contactor Fiber Patti", "4 POLE PATTI SET", "4 POLE COIL"] },
-      { name: "2 Pole Contector", category: "Contactor", image: "photos/CONTACTOR/HAVELLS CONTACTOR 2.webp", note: "", variants: ["2 Pole Heavy (16A)", "2 Pole Heavy (25A)", "3 Pole Heavy (40A)", "2 Pole Patti Set", "2 Pole Coil", "2 Pole Contactor Fiber Patti"] },
-      { name: "Contector Coil", category: "Contactor", image: "photos/CONTACTOR/L&T CONTACTOR.webp", note: "", variants: ["4 Pole Coil", "2 Pole Coil"] },
+      { name: "Lexur Capacitor", category: "Running & Starting Capacitors", image: "photos/CAPACITORS/STARTING CAPACITOR (CD 60) 2.webp", note: "", variants: ["2.50 MFD Dry Premium", "90 MFD (Capreme)"], table: { headers: ["MFD", "Sub. Eco", "Sub. Panel", "Run Eco", "Motor"], rows: [["2.50", "—", "Dry", "—", "Oil"], ["3.15", "—", "Dry", "—", "Oil"], ["4", "—", "—", "—", "✓"], ["6", "—", "—", "—", "✓"], ["8", "—", "—", "✓", "✓"], ["10", "—", "—", "✓", "✓"], ["12.5", "—", "—", "✓", "✓"], ["15", "—", "—", "✓", "✓"], ["20", "—", "—", "✓", "✓"], ["25", "—", "✓", "✓", "✓"], ["30", "—", "—", "✓", "✓"], ["36", "✓", "✓", "✓", "✓"], ["40", "—", "—", "✓", "✓"], ["45", "—", "—", "✓", "✓"], ["50", "✓", "✓", "✓", "✓"], ["60", "—", "✓", "—", "✓"], ["72", "✓", "✓", "—", "✓"]] } },
+      { name: "Shiv Starting Capacitor", category: "Running & Starting Capacitors", image: "photos/CAPACITORS/FAN CAPACITOR.webp", note: "", variants: ["40-60 (220V)", "60-80 (220V)", "80-100 (220V)", "100-120 (220V)", "120-150 (440V / 220V)", "150-200 (440V / 220V)", "200-250 (440V / 220V)", "250-300 (220V)", "300-400 (220V)", "350-400 (220V)", "400-500 (220V)"] },
+      { name: "Tesq Box Capacitor", category: "Running & Starting Capacitors", image: "photos/CAPACITORS/STARTING CAPACITOR (CD 60).webp", note: "", variants: ["72 M.F.D.", "108 M.F.D.", "120 M.F.D.", "144 M.F.D.", "180 M.F.D.", "216 M.F.D."] },
 
-      // ── Flance (4) ──
-      { name: "Flance Set", category: "Flance", image: "photos/FLANCE/CI FLANCE.webp", note: "", variants: ["1.00 HP Flance (1 Set)", "0.50 HP Flance (1 Set)", "0.50 HP Flance Section (1 Pcs)", "0.25 HP Flance (1 Set)", "0.50 HP Mini Marvel (1 Set)", "0.50 HP Fisher (1 Set)", "Flance Body Screw 1\"", "Flance Body Screw 1*1/4\""] },
-      { name: "Adjustable Flance Set", category: "Flance", image: "photos/FLANCE/GI FLANCE.webp", note: "", variants: ["0.50 HP (Adjustable) (1 Set)"] },
-      { name: "Adjustable N.R.V", category: "Flance", image: "photos/FLANCE/WELDING FLANCE.webp", note: "", variants: ["0.50 HP N.R.V (Adjustable)"] },
-      { name: "N.R.V", category: "Flance", image: "photos/FLANCE/PIPE FLANCE.webp", note: "", variants: ["0.25 HP N.R.V.", "0.50 HP N.R.V.", "1.00 HP N.R.V.", "Mini Marvel", "Fisher N.R.V.", "(H) 0.50 HP N.R.V", "N.R.V. (Washer)"] },
+      // ═══════════════════════════════════════════════════════
+      // 3. SUBMERSIBLE & OPENWELL PANEL
+      // ═══════════════════════════════════════════════════════
+      { name: "Skylet Openwell Panel", category: "Submersible & Openwell Panel", image: "photos/OPENWELL/OPENWELL PUMP BODY.webp", note: "", variants: ["0.50 HP", "1.00 HP", "2.00 HP"] },
+      { name: "Galaxy Openwell Panel", category: "Submersible & Openwell Panel", image: "photos/OPENWELL/OPENWELL KIT.webp", note: "", variants: ["0.50 HP (Regular / Digital)", "1.00 HP (Regular / Digital)", "2.00 HP (Regular)"] },
+      { name: "BCH Digital Starter", category: "Submersible & Openwell Panel", image: "photos/STARTER/SUBMERSIBLE PANEL.webp", note: "", variants: ["2.00 HP"] },
+      { name: "MK-1 Digital Starter (R-6)", category: "Submersible & Openwell Panel", image: "photos/STARTER/STAR DELTA STARTER.webp", note: "", variants: ["1.50 HP", "2.00 HP"] },
+      { name: "MK-1 Digital Starter (H-6)", category: "Submersible & Openwell Panel", image: "photos/STARTER/AUTOMATIC STAR DELTA STARTER.webp", note: "", variants: ["1.50 HP", "2.00 HP"] },
+      { name: "3 Phase Digital Starter", category: "Submersible & Openwell Panel", image: "photos/STARTER/DOL STARTER.webp", note: "", variants: ["2.00 HP"] },
 
-      // ── LK (11) ──
-      { name: "Heavy Patti Set", category: "LK", image: "photos/LK/PATTI KIT.webp", note: "", variants: ["Heavy Patti Set"] },
-      { name: "No Volt Coil", category: "LK", image: "photos/LK/LK KIT.webp", note: "", variants: ["220/440 Volt Coil", "180/240 Volt Coil", "220/440 Volt Coil (Molding)", "180/240 Volt Coil (Molding)"] },
-      { name: "Clutch", category: "LK", image: "photos/LK/LK COIL.webp", note: "", variants: ["Heavy Clutch", "A.E.W (Crompton) Clutch", "G.N.I Clutch"] },
-      { name: "Relay", category: "LK", image: "photos/LK/OVERLOAD RELAY.webp", note: "", variants: ["21-32 Relay (L.K.)", "13-21 Relay (L.K.)", "9-14 Relay (L.K.)", "6-10 Relay (L.K.)"] },
-      { name: "Clutch Plate", category: "LK", image: "photos/LK/PRESSURE SWITCH.webp", note: "", variants: ["Heavy Clutch Plate (GNI)", "Crompton Clutch Plate", "A.E.W Clutch Plate (Heavy)", "Sahil Clutch Plate (Heavy)"] },
-      { name: "Reverse Forward Switch", category: "LK", image: "photos/LK/TIMER.webp", note: "", variants: ["LT 16 AMP", "SEI 16 AMP", "SEI 32 AMP"] },
-      { name: "Back Lite Base", category: "LK", image: "photos/LK/MK KIT.webp", note: "", variants: ["Back Lite Base No. 10 Set", "Back Lite Base (Heavy / Standard)"] },
-      { name: "4 Patti Kit", category: "LK", image: "photos/LK/MK COIL.webp", note: "" },
-      { name: "Heavy 4 Patti", category: "LK", image: "photos/LK/PREVENTER.webp", note: "" },
-      { name: "L Patti / I Patti", category: "LK", image: "", note: "", variants: ["L Patti (Lite)", "L Patti (Heavy)", "I Patti (Lite)", "I Patti (Heavy)"] },
-      { name: "4 Patti Spring", category: "LK", image: "", note: "" },
+      // ═══════════════════════════════════════════════════════
+      // 4. DIGITAL METER
+      // ═══════════════════════════════════════════════════════
+      { name: "Skylet Digital Meter", category: "Digital Meter", image: "photos/METERS/AMPERE METER.webp", note: "" },
+      { name: "3 Phase Digital Meter With Switch", category: "Digital Meter", image: "photos/METERS/3 phase digital meter with switch.webp", note: "" },
+      { name: "Amp & Volt Meter", category: "Digital Meter", image: "photos/METERS/ENERGY METER (SINGLE PHASE).webp", note: "" },
 
-      // ── Meters (6) ──
-      { name: "Amp & Volt Meter", category: "Meters", image: "photos/METERS/ENERGY METER (SINGLE PHASE).webp", note: "" },
-      { name: "Shiv Volt/Amp Meter Square", category: "Meters", image: "photos/METERS/ENERGY METER (THREE PHASE).webp", note: "" },
-      { name: "Skylet Digital Meter", category: "Meters", image: "photos/METERS/AMPERE METER.webp", note: "" },
-      { name: "Shiv Volt/Amp Meter Round", category: "Meters", image: "photos/METERS/VOLT METER.webp", note: "" },
-      { name: "Shiv 440V Digital Meter", category: "Meters", image: "", note: "" },
-      { name: "3 Phase Digital Meter With Switch", category: "Meters", image: "", note: "" },
-
-      // ── Openwell (2) ──
-      { name: "Skylet Openwell Panel", category: "Openwell", image: "photos/OPENWELL/OPENWELL PUMP BODY.webp", note: "", variants: ["0.50 HP", "1.00 HP", "2.00 HP"] },
-      { name: "Galaxy Openwell Panel", category: "Openwell", image: "photos/OPENWELL/OPENWELL KIT.webp", note: "", variants: ["0.50 HP (Regular / Digital)", "1.00 HP (Regular / Digital)", "2.00 HP (Regular)"] },
-
-      // ── Other (19) ──
-      { name: "O Ring", category: "Other", image: "photos/OTHER/CABLE GLAND.webp", note: "", variants: ["0.25 HP O Ring (100PC)", "0.5 HP O Ring (100PC)", "1.0 HP O Ring (100PC)"] },
-      { name: "Body Screw", category: "Other", image: "photos/OTHER/THERMAL RELAY.webp", note: "", variants: ["25mm (50pcs, 8 Num)", "30mm (50pcs, 8/10 Num)", "35mm (50pcs, 8/10 Num)", "40mm (50pcs, 8 Num)", "45mm (50pcs, 8 Num)", "50mm (50pcs, 8/10 Num)"] },
-      { name: "Base Fiber", category: "Other", image: "photos/OTHER/FAN REGULATOR.webp", note: "", variants: ["100 PC"] },
-      { name: "Relay Cap & Screw", category: "Other", image: "photos/OTHER/AC SWITCH.webp", note: "", variants: ["Relay Cap Lite", "Relay Cap Heavy (Brass)", "Relay Cap Screw Lite", "Relay Cap Screw Heavy (Brass)"] },
-      { name: "Spring & PVC Rod & On-Off Patti", category: "Other", image: "photos/OTHER/CEILING ROSE.webp", note: "", variants: ["Spring (100 PC)", "P.V.C. Rod (100 PC)", "On/Off Patti (100 PC)"] },
+      // ═══════════════════════════════════════════════════════
+      // 5. OTHER
+      // ═══════════════════════════════════════════════════════
+      { name: "Skylet Mini Auto Switch", category: "Other", image: "photos/AUTO SWITCH/mini auto switch.webp", note: "", variants: ["1 Min.", "3 Min.", "5 Min.", "Adjustable 1 Min to 5 Min."] },
+      { name: "Reverse Forward Switch", category: "Other", image: "photos/LK/TIMER.webp", note: "", variants: ["LT 16 AMP", "SEI 16 AMP", "SEI 32 AMP"] },
       { name: "Gold Sona Clip", category: "Other", image: "photos/OTHER/MECHANICAL SEAL.webp", note: "", variants: ["3/4\" (12PC)", "1\" (12PC)", "2\" (12PC)", "2/5\" (12PC)", "3\" (12PC)"] },
-      { name: "P.V.C. Fan", category: "Other", image: "photos/OTHER/SHAFT (SS).webp", note: "", variants: ["10mm (Lite / Heavy)", "12mm (Lite / Heavy)", "14mm (Lite / Heavy)", "16mm (Lite / Heavy)"] },
-      { name: "Bend & Nipple", category: "Other", image: "photos/OTHER/PUMP BUSH.webp", note: "", variants: ["Hose Nepple (H) 85g", "Group Bend (H) 115g", "Group Bend (H) 150g", "Group Bend (H) 190g"] },
-      { name: "Pump Impeller", category: "Other", image: "photos/OTHER/WINDING WIRE.webp", note: "", variants: ["50/8 Key", "55/10 Key", "57/8 Heavy Key", "60/6.5 Lite/Heavy Key", "60/8 Heavy Key", "60/6.5 L.E.W (U/N)", "60/6.5 (U) Kirloskar", "63/7.5 Heavy Key", "65/7.5 Lite/Heavy Key", "65/8 Heavy Key", "65/8 L.E.W (U/N)", "65/7.5 (U) Kirloskar", "66/10 Heavy Key (Anco)", "68/8 Heavy Key", "68/8 L.E.W (U/N)", "68/10 L.E.W (U) Kirloskar", "70/8 Lite/Heavy Key", "70/8 L.E.W (U/N)", "72/8 Lite Key", "72/8 L.E.W (U/N)", "75/10.5 Lite Key", "75/10.5 L.E.W (U/N)", "80/9 Lite/Heavy Key", "80/9 L.E.W (U/N)", "85/10/12 Heavy Key", "85/10/16 Heavy Key", "90/10/16 Heavy Key", "Small Bosh: 60/6.5, 60/8, 65/6, 65/8, 68/8, 70/8, 72/8, 80/8 LEW"] },
-      { name: "Stude", category: "Other", image: "photos/OTHER/BEARING.webp", note: "", variants: ["5\" (100 PC)", "5.5\" (100 PC)", "6\" (100 PC)", "6.5\" (100 PC)", "7\" (100 PC)", "7.5\" (100 PC)", "8\" (100 PC)", "8.5\" (100 PC)", "9\" (100 PC)", "9.5\" (100 PC)", "10\" (100 PC)"] },
-      { name: "Mechanic Seals", category: "Other", image: "photos/OTHER/SLEEVE (CERAMIC).webp", note: "", variants: ["12mm open / close / below (Diamond, Pink, Gandhi)", "14mm open / close (Pink)", "16mm open / close (Pink)", "18mm open / close (Pink)", "19mm open / close (Pink)", "24mm open / close", "25mm open / close", "25mm (anson)"] },
-      { name: "Air Nut & Washer", category: "Other", image: "photos/OTHER/SLEEVE (SS).webp", note: "", variants: ["0.5 HP Air Nut", "1.0 HP Air Nut", "0.5 HP Washer (100PC)", "1.0 HP Washer (100PC)"] },
-      { name: "Patti Fan", category: "Other", image: "photos/OTHER/PUMP CASING.webp", note: "", variants: ["0.5 HP Patti Fan (L)", "0.5 HP Patti Fan (H)"] },
-      { name: "Fan Cover", category: "Other", image: "photos/OTHER/IMPELLER.webp", note: "", variants: ["Metal: 0.25 HP, 0.50 HP, 1.00 HP", "Fiber Red (H): 0.25 HP, 0.50 HP", "Fiber Black (L): 0.25 HP, 0.50 HP", "Fan Cover Screw (75PC)"] },
-      { name: "Lock", category: "Other", image: "photos/OTHER/CT COIL.webp", note: "", variants: ["12mm", "16mm", "18mm", "19mm", "20mm", "22mm", "25mm"] },
-      { name: "Key", category: "Other", image: "photos/OTHER/KEY.webp", note: "", variants: ["0.5 HP Key (100PC)", "1.0 HP Key (100PC)", "Half Round Key (100PC)"] },
-      { name: "Screw Bolt", category: "Other", image: "", note: "", variants: ["100 PC"] },
-      { name: "Indicator", category: "Other", image: "photos/OTHER/INDICATOR.webp", note: "" },
-      { name: "On/Off Switch", category: "Other", image: "", note: "" },
-
-      // ── Starter (4) ──
-      { name: "3 Phase Digital Starter", category: "Starter", image: "photos/STARTER/DOL STARTER.webp", note: "", variants: ["2.00 HP"] },
-      { name: "MK-1 Digital Starter (R-6)", category: "Starter", image: "photos/STARTER/STAR DELTA STARTER.webp", note: "", variants: ["1.50 HP", "2.00 HP"] },
-      { name: "BCH Digital Starter", category: "Starter", image: "photos/STARTER/SUBMERSIBLE PANEL.webp", note: "", variants: ["2.00 HP"] },
-      { name: "MK-1 Digital Starter (H-6)", category: "Starter", image: "photos/STARTER/AUTOMATIC STAR DELTA STARTER.webp", note: "", variants: ["1.50 HP", "2.00 HP"] },
     ];
 
     /* ═══════════════════════════════════════════════════════
        APP
        ═══════════════════════════════════════════════════════ */
     const CATEGORIES = [
-      "All", "Auto Switch", "Buttons", "Capacitors", "Connection Plate",
-      "Contactor", "Flance", "LK", "Meters", "Openwell", "Other", "Starter"
+      "All",
+      "Mini Pump Spare Parts",
+      "Starter Spare Parts",
+      "Running & Starting Capacitors",
+      "Submersible & Openwell Panel",
+      "Digital Meter",
+      "Other"
     ];
 
     let activeCategory = "All";
     let searchQuery = "";
 
     // ── DOM refs ──
-    const catBar = document.getElementById("catBar");
     const grid = document.getElementById("productGrid");
     const countEl = document.getElementById("productCount");
     const searchInput = document.getElementById("searchInput");
@@ -785,23 +905,6 @@
     const modalVariants = document.getElementById("modalVariants");
     const modalActions = document.getElementById("modalActions");
     const footerContact = document.getElementById("footerContact");
-
-    // ── Build category buttons ──
-    CATEGORIES.forEach(cat => {
-      const btn = document.createElement("button");
-      btn.className = "cat-btn" + (cat === "All" ? " active" : "");
-      btn.textContent = cat;
-      btn.setAttribute("aria-pressed", cat === "All");
-      btn.addEventListener("click", () => {
-        activeCategory = cat;
-        document.querySelectorAll(".cat-btn").forEach(b => {
-          b.classList.toggle("active", b.textContent === cat);
-          b.setAttribute("aria-pressed", b.textContent === cat);
-        });
-        render();
-      });
-      catBar.appendChild(btn);
-    });
 
     // ── Filter logic ──
     function getFiltered() {
@@ -831,7 +934,7 @@
         return;
       }
 
-      grid.innerHTML = items.map((p, i) => `
+      const renderCard = p => `
     <div class="product-card" tabindex="0" role="button"
          aria-label="${esc(p.name)}"
          data-index="${PRODUCTS.indexOf(p)}">
@@ -844,8 +947,18 @@
         <div class="card-name">${esc(p.name)}</div>
         <div class="card-cat">${esc(p.category)}</div>
       </div>
-    </div>
-  `).join("");
+    </div>`;
+
+      if (activeCategory === "All" && !searchQuery.trim()) {
+        const divisions = CATEGORIES.slice(1);
+        grid.innerHTML = divisions.map((div, idx) => {
+          const divItems = items.filter(p => p.category === div);
+          if (!divItems.length) return "";
+          return `<div class="division-heading">${idx + 1}. ${esc(div)} (${divItems.length})</div>` + divItems.map(renderCard).join("");
+        }).join("");
+      } else {
+        grid.innerHTML = items.map(renderCard).join("");
+      }
 
       // Attach click/key handlers
       grid.querySelectorAll(".product-card").forEach(card => {
@@ -927,8 +1040,22 @@
       searchInput.focus();
     }
 
-    // ── Footer contact ──
-    function updateFooter() {
+    // ── Header & Footer contact ──
+    function updateContact() {
+      const headerActions = document.getElementById("headerActions");
+      let h = "";
+      if (CONFIG.whatsapp) {
+        h += `<a class="header-btn header-btn-wa" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.56 4.136 1.536 5.872L0 24l6.305-1.654A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.955 0-3.834-.53-5.478-1.533l-.393-.234-4.073 1.068 1.086-3.965-.256-.407A9.78 9.78 0 012.182 12c0-5.414 4.404-9.818 9.818-9.818S21.818 6.586 21.818 12 17.414 21.818 12 21.818z"/></svg>
+          <span>WhatsApp</span></a>`;
+      }
+      if (CONFIG.phone) {
+        h += `<a class="header-btn header-btn-call" href="tel:${CONFIG.phone.replace(/\s/g, '')}" aria-label="Call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <span>Call</span></a>`;
+      }
+      headerActions.innerHTML = h;
+
       const parts = [];
       if (CONFIG.phone) parts.push(`<a href="tel:${CONFIG.phone.replace(/\s/g, '')}">${CONFIG.phone}</a>`);
       if (CONFIG.hours) parts.push(CONFIG.hours);
@@ -944,7 +1071,7 @@
 
     // ── Init ──
     render();
-    updateFooter();
+    updateContact();
   </script>
 </body>
 
