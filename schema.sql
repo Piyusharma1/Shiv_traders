@@ -8,3 +8,9 @@ CREATE TABLE IF NOT EXISTS products (
   tables TEXT DEFAULT '[]',
   sort_order INTEGER NOT NULL DEFAULT 0
 );
+
+CREATE TABLE IF NOT EXISTS images (
+  key TEXT PRIMARY KEY,
+  content_type TEXT NOT NULL,
+  data TEXT NOT NULL
+);

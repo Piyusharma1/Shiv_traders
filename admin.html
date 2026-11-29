@@ -168,7 +168,7 @@
         <img class="brand-logo" src="photos/logo.png" alt="Shiv Traders">
         <div>
           <div class="brand-title">Shiv Traders Admin</div>
-          <div class="brand-sub">Cloudflare D1 + R2</div>
+          <div class="brand-sub">Cloudflare D1</div>
         </div>
       </div>
       <div class="row">
@@ -219,7 +219,7 @@
       <label for="pCat">Division *</label>
       <select id="pCat"></select>
 
-      <label for="pPhoto">Product Photo (auto-compressed WebP &rarr; R2)</label>
+      <label for="pPhoto">Product Photo (auto-compressed WebP)</label>
       <img id="pPreview" class="preview-img" alt="Preview">
       <div id="pPhotoInfo" class="help" style="margin-bottom:6px;"></div>
       <input type="file" id="pPhoto" accept="image/*" style="margin-bottom:12px;">
@@ -440,7 +440,7 @@
       pendingFileName = `${safeName}.webp`;
       $("pPreview").src = URL.createObjectURL(pendingBlob);
       $("pPreview").classList.add("show");
-      $("pPhotoInfo").textContent = `Ready to upload to R2 (~${Math.round(pendingBlob.size / 1024)} KB WebP)`;
+      $("pPhotoInfo").textContent = `Ready to upload (~${Math.round(pendingBlob.size / 1024)} KB WebP)`;
     });
 
     $("saveItemBtn").addEventListener("click", async () => {
