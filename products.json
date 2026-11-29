@@ -1,0 +1,850 @@
+{
+  "categories": [
+    "All",
+    "Mini Pump Spare Parts",
+    "Starter Spare Parts",
+    "Running & Starting Capacitors",
+    "Submersible & Openwell Panel",
+    "Digital Meter",
+    "Other"
+  ],
+  "products": [
+    {
+      "name": "Connection Box (1.00 HP)",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/CAPACITORS/RUNNING CAPACITOR (ALUMINIUM).webp",
+      "note": "",
+      "variants": [
+        "1.00 HP Capacitor Connection Box"
+      ]
+    },
+    {
+      "name": "Connection Box 2",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/CAPACITORS/RUNNING CAPACITOR (PLASTIC).webp",
+      "note": "",
+      "variants": [
+        "0.50 HP Capacitor Connection Box"
+      ]
+    },
+    {
+      "name": "Flance Set",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/FLANCE/CI FLANCE.webp",
+      "note": "",
+      "variants": [
+        "1.00 HP Flance (1 Set)",
+        "0.50 HP Flance (1 Set)",
+        "0.50 HP Flance Section (1 Pcs)",
+        "0.25 HP Flance (1 Set)",
+        "0.50 HP Mini Marvel (1 Set)",
+        "0.50 HP Fisher (1 Set)",
+        "Flance Body Screw 1\"",
+        "Flance Body Screw 1*1/4\""
+      ]
+    },
+    {
+      "name": "Adjustable Flance Set",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/FLANCE/GI FLANCE.webp",
+      "note": "",
+      "variants": [
+        "0.50 HP (Adjustable) (1 Set)"
+      ]
+    },
+    {
+      "name": "N.R.V",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/FLANCE/PIPE FLANCE.webp",
+      "note": "",
+      "variants": [
+        "0.25 HP N.R.V.",
+        "0.50 HP N.R.V.",
+        "1.00 HP N.R.V.",
+        "Mini Marvel",
+        "Fisher N.R.V.",
+        "(H) 0.50 HP N.R.V",
+        "N.R.V. (Washer)"
+      ]
+    },
+    {
+      "name": "Adjustable N.R.V",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/FLANCE/WELDING FLANCE.webp",
+      "note": "",
+      "variants": [
+        "0.50 HP N.R.V (Adjustable)"
+      ]
+    },
+    {
+      "name": "Mechanic Seals",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/SLEEVE (CERAMIC).webp",
+      "note": "",
+      "variants": [
+        "12mm open / close / below (Diamond, Pink, Gandhi)",
+        "14mm open / close (Pink)",
+        "16mm open / close (Pink)",
+        "18mm open / close (Pink)",
+        "19mm open / close (Pink)",
+        "24mm open / close",
+        "25mm open / close",
+        "25mm (anson)"
+      ]
+    },
+    {
+      "name": "Pump Impeller",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/WINDING WIRE.webp",
+      "note": "",
+      "variants": [
+        "50/8 Key",
+        "55/10 Key",
+        "57/8 Heavy Key",
+        "60/6.5 Lite/Heavy Key",
+        "60/8 Heavy Key",
+        "60/6.5 L.E.W (U/N)",
+        "60/6.5 (U) Kirloskar",
+        "63/7.5 Heavy Key",
+        "65/7.5 Lite/Heavy Key",
+        "65/8 Heavy Key",
+        "65/8 L.E.W (U/N)",
+        "65/7.5 (U) Kirloskar",
+        "66/10 Heavy Key (Anco)",
+        "68/8 Heavy Key",
+        "68/8 L.E.W (U/N)",
+        "68/10 L.E.W (U) Kirloskar",
+        "70/8 Lite/Heavy Key",
+        "70/8 L.E.W (U/N)",
+        "72/8 Lite Key",
+        "72/8 L.E.W (U/N)",
+        "75/10.5 Lite Key",
+        "75/10.5 L.E.W (U/N)",
+        "80/9 Lite/Heavy Key",
+        "80/9 L.E.W (U/N)",
+        "85/10/12 Heavy Key",
+        "85/10/16 Heavy Key",
+        "90/10/16 Heavy Key",
+        "Small Bosh: 60/6.5, 60/8, 65/6, 65/8, 68/8, 70/8, 72/8, 80/8 LEW"
+      ]
+    },
+    {
+      "name": "Stude",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/BEARING.webp",
+      "note": "",
+      "variants": [
+        "5\" (100 PC)",
+        "5.5\" (100 PC)",
+        "6\" (100 PC)",
+        "6.5\" (100 PC)",
+        "7\" (100 PC)",
+        "7.5\" (100 PC)",
+        "8\" (100 PC)",
+        "8.5\" (100 PC)",
+        "9\" (100 PC)",
+        "9.5\" (100 PC)",
+        "10\" (100 PC)"
+      ]
+    },
+    {
+      "name": "Body Screw",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/THERMAL RELAY.webp",
+      "note": "",
+      "variants": [
+        "25mm (50pcs, 8 Num)",
+        "30mm (50pcs, 8/10 Num)",
+        "35mm (50pcs, 8/10 Num)",
+        "40mm (50pcs, 8 Num)",
+        "45mm (50pcs, 8 Num)",
+        "50mm (50pcs, 8/10 Num)"
+      ]
+    },
+    {
+      "name": "P.V.C. Fan",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/SHAFT (SS).webp",
+      "note": "",
+      "variants": [
+        "10mm (Lite / Heavy)",
+        "12mm (Lite / Heavy)",
+        "14mm (Lite / Heavy)",
+        "16mm (Lite / Heavy)"
+      ]
+    },
+    {
+      "name": "Patti Fan",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/PUMP CASING.webp",
+      "note": "",
+      "variants": [
+        "0.5 HP Patti Fan (L)",
+        "0.5 HP Patti Fan (H)"
+      ]
+    },
+    {
+      "name": "Fan Cover",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/IMPELLER.webp",
+      "note": "",
+      "variants": [
+        "Metal: 0.25 HP, 0.50 HP, 1.00 HP",
+        "Fiber Red (H): 0.25 HP, 0.50 HP",
+        "Fiber Black (L): 0.25 HP, 0.50 HP",
+        "Fan Cover Screw (75PC)"
+      ]
+    },
+    {
+      "name": "Fan Cover Screw",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/fan cover screw.webp",
+      "note": "",
+      "variants": []
+    },
+    {
+      "name": "Bend & Nipple",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/PUMP BUSH.webp",
+      "note": "",
+      "variants": [
+        "Hose Nepple (H) 85g",
+        "Group Bend (H) 115g",
+        "Group Bend (H) 150g",
+        "Group Bend (H) 190g"
+      ]
+    },
+    {
+      "name": "Air Nut & Washer",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/SLEEVE (SS).webp",
+      "note": "",
+      "variants": [
+        "0.5 HP Air Nut",
+        "1.0 HP Air Nut",
+        "0.5 HP Washer (100PC)",
+        "1.0 HP Washer (100PC)"
+      ]
+    },
+    {
+      "name": "O Ring",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/CABLE GLAND.webp",
+      "note": "",
+      "variants": [
+        "0.25 HP O Ring (100PC)",
+        "0.5 HP O Ring (100PC)",
+        "1.0 HP O Ring (100PC)"
+      ]
+    },
+    {
+      "name": "Lock",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/CT COIL.webp",
+      "note": "",
+      "variants": [
+        "12mm",
+        "16mm",
+        "18mm",
+        "19mm",
+        "20mm",
+        "22mm",
+        "25mm"
+      ]
+    },
+    {
+      "name": "Key",
+      "category": "Mini Pump Spare Parts",
+      "image": "photos/OTHER/KEY.webp",
+      "note": "",
+      "variants": [
+        "0.5 HP Key (100PC)",
+        "1.0 HP Key (100PC)",
+        "Half Round Key (100PC)"
+      ]
+    },
+    {
+      "name": "2 Point Round Button (Square Base)",
+      "category": "Starter Spare Parts",
+      "image": "photos/BUTTONS/2 POINT SQUARE BUTTON.webp",
+      "note": "",
+      "variants": [
+        "22.50mm Red/Green (Square, 2 Point)",
+        "30mm Red/Green (Square, 2 Point)"
+      ]
+    },
+    {
+      "name": "Red/Green On/Off Switch",
+      "category": "Starter Spare Parts",
+      "image": "photos/BUTTONS/4 POINT ROUND BUTTON.webp",
+      "note": "",
+      "variants": [
+        "22.50mm Red/Green (Round, 4 Point)",
+        "30mm Red/Green (Round, 4 Point)"
+      ]
+    },
+    {
+      "name": "On/Off Button Green/Red",
+      "category": "Starter Spare Parts",
+      "image": "photos/BUTTONS/4 POINT SQUARE BUTTON.webp",
+      "note": "",
+      "variants": [
+        "Red on/off Button",
+        "Green on/off Button"
+      ]
+    },
+    {
+      "name": "Push Button Green/Red",
+      "category": "Starter Spare Parts",
+      "image": "photos/BUTTONS/SQ 4 NO BUTTON.webp",
+      "note": "",
+      "variants": [
+        "Push Button (Red)",
+        "Push Button (Green)",
+        "3 Phase Switch (Red/Green)"
+      ]
+    },
+    {
+      "name": "2 Point Round Button",
+      "category": "Starter Spare Parts",
+      "image": "photos/BUTTONS/ROUND 2 POINT BUTTON.webp",
+      "note": "",
+      "variants": [
+        "22.50mm Red/Green (Round, 2 Point)",
+        "30mm Red/Green (Round, 2 Point)"
+      ]
+    },
+    {
+      "name": "4 Point Round Button (Yellow/Red)",
+      "category": "Starter Spare Parts",
+      "image": "photos/BUTTONS/ROUND 4 POINT BUTTON.webp",
+      "note": "",
+      "variants": [
+        "22.50mm Red/Green (Round, 4 Point)",
+        "30mm Red/Green (Round, 4 Point)"
+      ]
+    },
+    {
+      "name": "On/Off Switch",
+      "category": "Starter Spare Parts",
+      "image": "photos/BUTTONS/on of switch.webp",
+      "note": ""
+    },
+    {
+      "name": "Indicator",
+      "category": "Starter Spare Parts",
+      "image": "photos/OTHER/INDICATOR.webp",
+      "note": ""
+    },
+    {
+      "name": "Connection Plate (Brass / Heavy)",
+      "category": "Starter Spare Parts",
+      "image": "photos/CONNECTION PLATE/FEMALE CONNECTION PLATE.webp",
+      "note": "",
+      "variants": [
+        "5 Point Connection Plate (Heavy)",
+        "5 Point Connection Plate (Medium)",
+        "5 Point Connection Plate (Lite)",
+        "2 Point Connection Plate",
+        "3 Point Connection Plate",
+        "3 Point Connection Plate (63 AMP)"
+      ]
+    },
+    {
+      "name": "Connection Plate Lite Open",
+      "category": "Starter Spare Parts",
+      "image": "photos/CONNECTION PLATE/MALE CONNECTION PLATE.webp",
+      "note": "",
+      "variants": [
+        "5 Point Connection Plate (Open)"
+      ]
+    },
+    {
+      "name": "Connection Plate Heavy Close",
+      "category": "Starter Spare Parts",
+      "image": "photos/CONNECTION PLATE/3 PHASE CONNECTION PLATE (SINGLE).webp",
+      "note": "",
+      "variants": [
+        "6 Point Connection Plate (Close)",
+        "5 Point Connection Plate (Heavy)",
+        "3 Point Connection Plate",
+        "2 Point Connection Plate"
+      ]
+    },
+    {
+      "name": "Connection Plate Heavy Open",
+      "category": "Starter Spare Parts",
+      "image": "photos/CONNECTION PLATE/3 PHASE CONNECTION PLATE (DOUBLE).webp",
+      "note": "",
+      "variants": [
+        "5 Point Connection Plate Brass (Heavy)",
+        "5 Point Connection Plate M.S. (Heavy)",
+        "3 Point Connection Plate Brass"
+      ]
+    },
+    {
+      "name": "4 Pole Contector",
+      "category": "Starter Spare Parts",
+      "image": "photos/CONTACTOR/HAVELLS CONTACTOR.webp",
+      "note": "",
+      "variants": [
+        "4 POLE CONTECTOR (40AMP)",
+        "4 POLE CONTECTOR (25AMP)",
+        "4 Pole Contactor Fiber Patti",
+        "4 POLE PATTI SET",
+        "4 POLE COIL"
+      ]
+    },
+    {
+      "name": "2 Pole Contector",
+      "category": "Starter Spare Parts",
+      "image": "photos/CONTACTOR/HAVELLS CONTACTOR 2.webp",
+      "note": "",
+      "variants": [
+        "2 Pole Heavy (16A)",
+        "2 Pole Heavy (25A)",
+        "3 Pole Heavy (40A)",
+        "2 Pole Patti Set",
+        "2 Pole Coil",
+        "2 Pole Contactor Fiber Patti"
+      ]
+    },
+    {
+      "name": "Contector Coil",
+      "category": "Starter Spare Parts",
+      "image": "photos/CONTACTOR/L&T CONTACTOR.webp",
+      "note": "",
+      "variants": [
+        "4 Pole Coil",
+        "2 Pole Coil"
+      ]
+    },
+    {
+      "name": "No Volt Coil",
+      "category": "Starter Spare Parts",
+      "image": "photos/LK/LK KIT.webp",
+      "note": "",
+      "variants": [
+        "220/440 Volt Coil",
+        "180/240 Volt Coil",
+        "220/440 Volt Coil (Molding)",
+        "180/240 Volt Coil (Molding)"
+      ]
+    },
+    {
+      "name": "Heavy Patti Set",
+      "category": "Starter Spare Parts",
+      "image": "photos/LK/PATTI KIT.webp",
+      "note": "",
+      "variants": [
+        "Heavy Patti Set"
+      ]
+    },
+    {
+      "name": "L Patti / I Patti",
+      "category": "Starter Spare Parts",
+      "image": "photos/OTHER/L&I PATTI.webp",
+      "note": "",
+      "variants": [
+        "L Patti (Lite)",
+        "L Patti (Heavy)",
+        "I Patti (Lite)",
+        "I Patti (Heavy)"
+      ]
+    },
+    {
+      "name": "4 Patti Kit",
+      "category": "Starter Spare Parts",
+      "image": "photos/LK/MK COIL.webp",
+      "note": ""
+    },
+    {
+      "name": "Heavy 4 Patti",
+      "category": "Starter Spare Parts",
+      "image": "photos/LK/PREVENTER.webp",
+      "note": ""
+    },
+    {
+      "name": "4 Patti Spring",
+      "category": "Starter Spare Parts",
+      "image": "photos/OTHER/4 patti spring.webp",
+      "note": ""
+    },
+    {
+      "name": "Relay",
+      "category": "Starter Spare Parts",
+      "image": "photos/LK/OVERLOAD RELAY.webp",
+      "note": "",
+      "variants": [
+        "21-32 Relay (L.K.)",
+        "13-21 Relay (L.K.)",
+        "9-14 Relay (L.K.)",
+        "6-10 Relay (L.K.)"
+      ]
+    },
+    {
+      "name": "Relay Cap & Screw",
+      "category": "Starter Spare Parts",
+      "image": "photos/OTHER/AC SWITCH.webp",
+      "note": "",
+      "variants": [
+        "Relay Cap Lite",
+        "Relay Cap Heavy (Brass)",
+        "Relay Cap Screw Lite",
+        "Relay Cap Screw Heavy (Brass)"
+      ]
+    },
+    {
+      "name": "Back Lite Base",
+      "category": "Starter Spare Parts",
+      "image": "photos/LK/MK KIT.webp",
+      "note": "",
+      "variants": [
+        "Back Lite Base No. 10 Set",
+        "Back Lite Base (Heavy / Standard)"
+      ]
+    },
+    {
+      "name": "Shiv Volt/Amp Meter Square",
+      "category": "Starter Spare Parts",
+      "image": "photos/METERS/ENERGY METER (THREE PHASE).webp",
+      "note": ""
+    },
+    {
+      "name": "Shiv Volt/Amp Meter Round",
+      "category": "Starter Spare Parts",
+      "image": "photos/METERS/VOLT METER.webp",
+      "note": ""
+    },
+    {
+      "name": "Clutch",
+      "category": "Starter Spare Parts",
+      "image": "photos/LK/LK COIL.webp",
+      "note": "",
+      "variants": [
+        "Heavy Clutch",
+        "A.E.W (Crompton) Clutch",
+        "G.N.I Clutch"
+      ]
+    },
+    {
+      "name": "Clutch Plate",
+      "category": "Starter Spare Parts",
+      "image": "photos/LK/PRESSURE SWITCH.webp",
+      "note": "",
+      "variants": [
+        "Heavy Clutch Plate (GNI)",
+        "Crompton Clutch Plate",
+        "A.E.W Clutch Plate (Heavy)",
+        "Sahil Clutch Plate (Heavy)"
+      ]
+    },
+    {
+      "name": "Base Fiber",
+      "category": "Starter Spare Parts",
+      "image": "photos/OTHER/FAN REGULATOR.webp",
+      "note": "",
+      "variants": [
+        "100 PC"
+      ]
+    },
+    {
+      "name": "Spring & PVC Rod & On-Off Patti",
+      "category": "Starter Spare Parts",
+      "image": "photos/OTHER/CEILING ROSE.webp",
+      "note": "",
+      "variants": [
+        "Spring (100 PC)",
+        "P.V.C. Rod (100 PC)",
+        "On/Off Patti (100 PC)"
+      ]
+    },
+    {
+      "name": "Lexur Capacitor",
+      "category": "Running & Starting Capacitors",
+      "image": "photos/CAPACITORS/STARTING CAPACITOR (CD 60) 2.webp",
+      "note": "",
+      "variants": [
+        "2.50 MFD Dry Premium",
+        "90 MFD (Capreme)"
+      ],
+      "table": {
+        "headers": [
+          "MFD",
+          "Sub. Eco",
+          "Sub. Panel",
+          "Run Eco",
+          "Motor"
+        ],
+        "rows": [
+          [
+            "2.50",
+            "—",
+            "Dry",
+            "—",
+            "Oil"
+          ],
+          [
+            "3.15",
+            "—",
+            "Dry",
+            "—",
+            "Oil"
+          ],
+          [
+            "4",
+            "—",
+            "—",
+            "—",
+            "✓"
+          ],
+          [
+            "6",
+            "—",
+            "—",
+            "—",
+            "✓"
+          ],
+          [
+            "8",
+            "—",
+            "—",
+            "✓",
+            "✓"
+          ],
+          [
+            "10",
+            "—",
+            "—",
+            "✓",
+            "✓"
+          ],
+          [
+            "12.5",
+            "—",
+            "—",
+            "✓",
+            "✓"
+          ],
+          [
+            "15",
+            "—",
+            "—",
+            "✓",
+            "✓"
+          ],
+          [
+            "20",
+            "—",
+            "—",
+            "✓",
+            "✓"
+          ],
+          [
+            "25",
+            "—",
+            "✓",
+            "✓",
+            "✓"
+          ],
+          [
+            "30",
+            "—",
+            "—",
+            "✓",
+            "✓"
+          ],
+          [
+            "36",
+            "✓",
+            "✓",
+            "✓",
+            "✓"
+          ],
+          [
+            "40",
+            "—",
+            "—",
+            "✓",
+            "✓"
+          ],
+          [
+            "45",
+            "—",
+            "—",
+            "✓",
+            "✓"
+          ],
+          [
+            "50",
+            "✓",
+            "✓",
+            "✓",
+            "✓"
+          ],
+          [
+            "60",
+            "—",
+            "✓",
+            "—",
+            "✓"
+          ],
+          [
+            "72",
+            "✓",
+            "✓",
+            "—",
+            "✓"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Shiv Starting Capacitor",
+      "category": "Running & Starting Capacitors",
+      "image": "photos/CAPACITORS/FAN CAPACITOR.webp",
+      "note": "",
+      "variants": [
+        "40-60 (220V)",
+        "60-80 (220V)",
+        "80-100 (220V)",
+        "100-120 (220V)",
+        "120-150 (440V / 220V)",
+        "150-200 (440V / 220V)",
+        "200-250 (440V / 220V)",
+        "250-300 (220V)",
+        "300-400 (220V)",
+        "350-400 (220V)",
+        "400-500 (220V)"
+      ]
+    },
+    {
+      "name": "Tesq Box Capacitor",
+      "category": "Running & Starting Capacitors",
+      "image": "photos/CAPACITORS/STARTING CAPACITOR (CD 60).webp",
+      "note": "",
+      "variants": [
+        "72 M.F.D.",
+        "108 M.F.D.",
+        "120 M.F.D.",
+        "144 M.F.D.",
+        "180 M.F.D.",
+        "216 M.F.D."
+      ]
+    },
+    {
+      "name": "Skylet Openwell Panel",
+      "category": "Submersible & Openwell Panel",
+      "image": "photos/OPENWELL/OPENWELL PUMP BODY.webp",
+      "note": "",
+      "variants": [
+        "0.50 HP",
+        "1.00 HP",
+        "2.00 HP"
+      ]
+    },
+    {
+      "name": "Galaxy Openwell Panel",
+      "category": "Submersible & Openwell Panel",
+      "image": "photos/OPENWELL/OPENWELL KIT.webp",
+      "note": "",
+      "variants": [
+        "0.50 HP (Regular / Digital)",
+        "1.00 HP (Regular / Digital)",
+        "2.00 HP (Regular)"
+      ]
+    },
+    {
+      "name": "BCH Digital Starter",
+      "category": "Submersible & Openwell Panel",
+      "image": "photos/STARTER/SUBMERSIBLE PANEL.webp",
+      "note": "",
+      "variants": [
+        "2.00 HP"
+      ]
+    },
+    {
+      "name": "MK-1 Digital Starter (R-6)",
+      "category": "Submersible & Openwell Panel",
+      "image": "photos/STARTER/STAR DELTA STARTER.webp",
+      "note": "",
+      "variants": [
+        "1.50 HP",
+        "2.00 HP"
+      ]
+    },
+    {
+      "name": "MK-1 Digital Starter (H-6)",
+      "category": "Submersible & Openwell Panel",
+      "image": "photos/STARTER/AUTOMATIC STAR DELTA STARTER.webp",
+      "note": "",
+      "variants": [
+        "1.50 HP",
+        "2.00 HP"
+      ]
+    },
+    {
+      "name": "3 Phase Digital Starter",
+      "category": "Submersible & Openwell Panel",
+      "image": "photos/STARTER/DOL STARTER.webp",
+      "note": "",
+      "variants": [
+        "2.00 HP"
+      ]
+    },
+    {
+      "name": "Skylet Digital Meter",
+      "category": "Digital Meter",
+      "image": "photos/METERS/AMPERE METER.webp",
+      "note": ""
+    },
+    {
+      "name": "3 Phase Digital Meter With Switch",
+      "category": "Digital Meter",
+      "image": "photos/METERS/3 phase digital meter with switch.webp",
+      "note": ""
+    },
+    {
+      "name": "Amp & Volt Meter",
+      "category": "Digital Meter",
+      "image": "photos/METERS/ENERGY METER (SINGLE PHASE).webp",
+      "note": ""
+    },
+    {
+      "name": "Skylet Mini Auto Switch",
+      "category": "Other",
+      "image": "photos/AUTO SWITCH/mini auto switch.webp",
+      "note": "",
+      "variants": [
+        "1 Min.",
+        "3 Min.",
+        "5 Min.",
+        "Adjustable 1 Min to 5 Min."
+      ]
+    },
+    {
+      "name": "Reverse Forward Switch",
+      "category": "Other",
+      "image": "photos/LK/TIMER.webp",
+      "note": "",
+      "variants": [
+        "LT 16 AMP",
+        "SEI 16 AMP",
+        "SEI 32 AMP"
+      ]
+    },
+    {
+      "name": "Gold Sona Clip",
+      "category": "Other",
+      "image": "photos/OTHER/MECHANICAL SEAL.webp",
+      "note": "",
+      "variants": [
+        "3/4\" (12PC)",
+        "1\" (12PC)",
+        "2\" (12PC)",
+        "2/5\" (12PC)",
+        "3\" (12PC)"
+      ]
+    }
+  ]
+}

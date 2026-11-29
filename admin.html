@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Shiv Traders Latur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff;
+      --bg-card: #f7f7f7;
+      --text: #1a1a1a;
+      --text-muted: #6b6b6b;
+      --border: #e5e5e5;
+      --accent: #240046;
+      --accent-hover: #3c096c;
+      --danger: #dc2626;
+      --ok: #16a34a;
+      --radius: 6px;
+      --max-w: 920px;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111111;
+        --bg-card: #1c1c1c;
+        --text: #e5e5e5;
+        --text-muted: #999999;
+        --border: #2a2a2a;
+        --accent: #240046;
+        --accent-hover: #3c096c;
+      }
+    }
+    body {
+      font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      padding-bottom: 90px;
+    }
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--bg);
+      border-top: 3px solid var(--accent);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { height: 34px; width: auto; object-fit: contain; }
+    .brand-title { font-size: 18px; font-weight: 600; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); }
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text-muted); }
+    input[type="text"], input[type="password"], input[type="search"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 90px; resize: vertical; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px;
+      font-family: inherit; font-size: 14px; font-weight: 600;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--text-muted); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: #5a189a; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .btn-danger { color: var(--danger); border-color: var(--border); }
+    .btn-sm { padding: 5px 10px; font-size: 13px; }
+    .help { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5; }
+    .status { font-size: 13px; padding: 10px 12px; border-radius: var(--radius); margin-bottom: 12px; display: none; }
+    .status.show { display: block; }
+    .status.ok { background: rgba(22,163,74,0.12); color: #16a34a; border: 1px solid rgba(22,163,74,0.3); }
+    .status.err { background: rgba(220,38,38,0.12); color: #dc2626; border: 1px solid rgba(220,38,38,0.3); }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .toolbar input { flex: 1; min-width: 180px; margin-bottom: 0; }
+    .toolbar select { width: auto; min-width: 180px; margin-bottom: 0; }
+    .item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 8px;
+    }
+    .item-img {
+      width: 52px; height: 52px; flex-shrink: 0;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .item-info { flex: 1; min-width: 0; }
+    .item-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-meta { font-size: 12px; color: var(--text-muted); }
+    .item-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+    .publish-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: none;
+    }
+    .publish-bar.show { display: block; }
+    .publish-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(0,0,0,0.55);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 480px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      padding: 20px;
+    }
+    .modal h3 { font-size: 18px; margin-bottom: 14px; }
+    .preview-img {
+      width: 120px; height: 120px; object-fit: contain;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius); margin-bottom: 10px; display: none;
+    }
+    .preview-img.show { display: block; }
+    @media (max-width: 600px) {
+      .item { flex-wrap: wrap; }
+      .item-actions { width: 100%; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="brand-logo" src="photos/logo.png" alt="Shiv Traders">
+        <div>
+          <div class="brand-title">Shiv Traders Admin</div>
+          <div class="brand-sub">Manage Catalog &amp; Photos</div>
+        </div>
+      </div>
+      <div class="row">
+        <a class="btn btn-sm" href="index.html">View Catalog</a>
+        <button class="btn btn-sm" id="toggleSetupBtn" type="button">GitHub Setup</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="statusBox" class="status"></div>
+
+    <!-- Setup Card -->
+    <section class="card" id="setupCard">
+      <h2>GitHub Connection (One-Time Setup)</h2>
+      <p class="help">
+        Changes publish directly to GitHub and Cloudflare updates your site automatically in ~30 seconds (100% free, works 5+ years).<br>
+        Create a <strong>Classic Token (No expiration)</strong> at
+        <a href="https://github.com/settings/tokens/new?description=Shiv%20Traders%20Admin&scopes=repo" target="_blank" rel="noopener">GitHub Tokens</a>
+        with <code>repo</code> checked, paste it below, and tap <strong>Connect</strong>.
+      </p>
+      <label for="ghRepo">GitHub Repository (owner/name)</label>
+      <input type="text" id="ghRepo" value="Piyusharma1/Shiv_traders">
+      <label for="ghBranch">Branch</label>
+      <input type="text" id="ghBranch" value="main">
+      <label for="ghToken">GitHub Personal Access Token</label>
+      <input type="password" id="ghToken" placeholder="ghp_...">
+      <div class="row">
+        <button class="btn btn-primary" id="connectBtn" type="button">Connect &amp; Load Products</button>
+        <button class="btn" id="disconnectBtn" type="button">Clear Saved Token</button>
+      </div>
+    </section>
+
+    <!-- Catalog Manager -->
+    <section id="managerSection" style="display:none;">
+      <div class="toolbar">
+        <input type="search" id="searchBox" placeholder="Search products…">
+        <select id="catFilter"></select>
+        <button class="btn btn-primary" id="addBtn" type="button">+ Add Product</button>
+      </div>
+      <div id="productCount" class="help"></div>
+      <div id="productList"></div>
+    </section>
+  </main>
+
+  <!-- Publish Bar -->
+  <div class="publish-bar" id="publishBar">
+    <div class="publish-inner">
+      <span id="dirtyText" style="font-size:14px;font-weight:600;">Unsaved changes</span>
+      <div class="row">
+        <button class="btn btn-sm" id="discardBtn" type="button">Discard</button>
+        <button class="btn btn-ok" id="publishBtn" type="button">Save &amp; Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div class="modal-overlay" id="editOverlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 id="modalTitle">Add Product</h3>
+      <label for="pName">Product Name *</label>
+      <input type="text" id="pName" placeholder="e.g. Havells Contactor">
+
+      <label for="pCat">Division *</label>
+      <select id="pCat"></select>
+
+      <label for="pPhoto">Product Photo (auto-compressed to WebP)</label>
+      <img id="pPreview" class="preview-img" alt="Preview">
+      <div id="pPhotoInfo" class="help" style="margin-bottom:6px;"></div>
+      <input type="file" id="pPhoto" accept="image/*" style="margin-bottom:12px;">
+
+      <label for="pVariants">Available Sizes / Variants (one per line, optional)</label>
+      <textarea id="pVariants" placeholder="0.50 HP&#10;1.00 HP&#10;2.00 HP"></textarea>
+
+      <label for="pNote">Short Note (optional)</label>
+      <input type="text" id="pNote" placeholder="Optional note">
+
+      <div class="row" style="justify-content:flex-end;">
+        <button class="btn" id="cancelEditBtn" type="button">Cancel</button>
+        <button class="btn btn-primary" id="saveItemBtn" type="button">Save Product</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DIVISIONS = [
+      "Mini Pump Spare Parts",
+      "Starter Spare Parts",
+      "Running & Starting Capacitors",
+      "Submersible & Openwell Panel",
+      "Digital Meter",
+      "Other"
+    ];
+
+    let catalog = { categories: ["All", ...DIVISIONS], products: [] };
+    let fileSha = null;
+    let pendingImages = {}; // path -> base64 (without prefix)
+    let dirty = false;
+    let editIndex = -1;
+    let draftImagePath = "";
+
+    const $ = id => document.getElementById(id);
+    const statusBox = $("statusBox");
+    const setupCard = $("setupCard");
+    const managerSection = $("managerSection");
+    const publishBar = $("publishBar");
+
+    function showStatus(msg, type = "ok") {
+      statusBox.textContent = msg;
+      statusBox.className = "status show " + type;
+    }
+
+    function setDirty(v) {
+      dirty = v;
+      publishBar.classList.toggle("show", v);
+    }
+
+    // Load saved settings
+    $("ghRepo").value = localStorage.getItem("st_repo") || "Piyusharma1/Shiv_traders";
+    $("ghBranch").value = localStorage.getItem("st_branch") || "main";
+    $("ghToken").value = localStorage.getItem("st_token") || "";
+
+    // Populate division selects
+    $("catFilter").innerHTML = `<option value="All">All Divisions</option>` + DIVISIONS.map(d => `<option value="${d}">${d}</option>`).join("");
+    $("pCat").innerHTML = DIVISIONS.map(d => `<option value="${d}">${d}</option>`).join("");
+
+    $("toggleSetupBtn").addEventListener("click", () => {
+      setupCard.style.display = setupCard.style.display === "none" ? "block" : "none";
+    });
+
+    $("disconnectBtn").addEventListener("click", () => {
+      localStorage.removeItem("st_token");
+      $("ghToken").value = "";
+      showStatus("Saved token cleared.", "ok");
+    });
+
+    async function ghFetch(path, options = {}) {
+      const repo = $("ghRepo").value.trim();
+      const token = $("ghToken").value.trim();
+      const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}`, {
+        ...options,
+        headers: {
+          "Authorization": `token ${token}`,
+          "Accept": "application/vnd.github.v3+json",
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.message || `GitHub error ${res.status}`);
+      }
+      return res.json();
+    }
+
+    async function loadFromGitHub() {
+      const repo = $("ghRepo").value.trim();
+      const branch = $("ghBranch").value.trim() || "main";
+      const token = $("ghToken").value.trim();
+      if (!repo || !token) return showStatus("Please enter your GitHub repository and token.", "err");
+
+      try {
+        showStatus("Connecting to GitHub…", "ok");
+        const data = await ghFetch(`products.json?ref=${encodeURIComponent(branch)}`);
+        fileSha = data.sha;
+        const jsonStr = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ""))));
+        catalog = JSON.parse(jsonStr);
+        localStorage.setItem("st_repo", repo);
+        localStorage.setItem("st_branch", branch);
+        localStorage.setItem("st_token", token);
+        pendingImages = {};
+        setDirty(false);
+        setupCard.style.display = "none";
+        managerSection.style.display = "block";
+        showStatus(`Connected! Loaded ${catalog.products.length} products.`, "ok");
+        renderList();
+      } catch (e) {
+        showStatus("Connection failed: " + e.message, "err");
+      }
+    }
+
+    $("connectBtn").addEventListener("click", loadFromGitHub);
+    $("discardBtn").addEventListener("click", loadFromGitHub);
+
+    function renderList() {
+      const q = $("searchBox").value.toLowerCase().trim();
+      const cat = $("catFilter").value;
+      const filtered = catalog.products
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => (cat === "All" || p.category === cat) && (!q || p.name.toLowerCase().includes(q)));
+
+      $("productCount").textContent = `Showing ${filtered.length} of ${catalog.products.length} products`;
+      $("productList").innerHTML = filtered.map(({ p, idx }) => {
+        const imgSrc = pendingImages[p.image]
+          ? `data:image/webp;base64,${pendingImages[p.image]}`
+          : (p.image || "");
+        const vCount = (p.variants && p.variants.length) ? ` · ${p.variants.length} sizes` : "";
+        return `
+          <div class="item">
+            ${imgSrc ? `<img class="item-img" src="${imgSrc}" alt="">` : `<div class="item-img" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:#888;">No img</div>`}
+            <div class="item-info">
+              <div class="item-name">${esc(p.name)}</div>
+              <div class="item-meta">${esc(p.category)}${vCount}</div>
+            </div>
+            <div class="item-actions">
+              <button class="btn btn-sm" onclick="moveItem(${idx}, -1)" title="Move up">&uarr;</button>
+              <button class="btn btn-sm" onclick="moveItem(${idx}, 1)" title="Move down">&darr;</button>
+              <button class="btn btn-sm" onclick="openEdit(${idx})">Edit</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteItem(${idx})">Delete</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    $("searchBox").addEventListener("input", renderList);
+    $("catFilter").addEventListener("change", renderList);
+
+    window.moveItem = (idx, dir) => {
+      const target = idx + dir;
+      if (target < 0 || target >= catalog.products.length) return;
+      const tmp = catalog.products[idx];
+      catalog.products[idx] = catalog.products[target];
+      catalog.products[target] = tmp;
+      setDirty(true);
+      renderList();
+    };
+
+    window.deleteItem = idx => {
+      if (!confirm(`Delete "${catalog.products[idx].name}"?`)) return;
+      catalog.products.splice(idx, 1);
+      setDirty(true);
+      renderList();
+    };
+
+    window.openEdit = idx => {
+      editIndex = idx;
+      const p = idx >= 0 ? catalog.products[idx] : { name: "", category: DIVISIONS[0], image: "", note: "", variants: [] };
+      $("modalTitle").textContent = idx >= 0 ? "Edit Product" : "Add Product";
+      $("pName").value = p.name || "";
+      $("pCat").value = DIVISIONS.includes(p.category) ? p.category : "Other";
+      $("pVariants").value = (p.variants || []).join("\n");
+      $("pNote").value = p.note || "";
+      $("pPhoto").value = "";
+      draftImagePath = p.image || "";
+      const previewSrc = pendingImages[draftImagePath] ? `data:image/webp;base64,${pendingImages[draftImagePath]}` : draftImagePath;
+      $("pPreview").src = previewSrc || "";
+      $("pPreview").classList.toggle("show", !!previewSrc);
+      $("pPhotoInfo").textContent = draftImagePath ? `Current: ${draftImagePath}` : "No photo selected";
+      $("editOverlay").classList.add("open");
+    };
+
+    $("addBtn").addEventListener("click", () => openEdit(-1));
+    $("cancelEditBtn").addEventListener("click", () => $("editOverlay").classList.remove("open"));
+
+    // Compress uploaded image to max 600px WebP in browser
+    $("pPhoto").addEventListener("change", async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.src = URL.createObjectURL(file);
+      await new Promise(res => img.onload = res);
+      const scale = Math.min(1, 600 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/webp", 0.8);
+      const b64 = dataUrl.split(",")[1];
+      const safeName = ($("pName").value.trim() || file.name.replace(/\.[^.]+$/, "")).toUpperCase().replace(/[^A-Z0-9 ()&-]+/g, "").trim() || ("ITEM-" + Date.now());
+      draftImagePath = `photos/OTHER/${safeName}.webp`;
+      pendingImages[draftImagePath] = b64;
+      $("pPreview").src = dataUrl;
+      $("pPreview").classList.add("show");
+      $("pPhotoInfo").textContent = `Ready: ${draftImagePath} (~${Math.round(b64.length * 0.75 / 1024)} KB WebP)`;
+    });
+
+    $("saveItemBtn").addEventListener("click", () => {
+      const name = $("pName").value.trim();
+      if (!name) return alert("Please enter a product name.");
+      const variants = $("pVariants").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const existing = editIndex >= 0 ? catalog.products[editIndex] : {};
+      const item = {
+        ...existing,
+        name,
+        category: $("pCat").value,
+        image: draftImagePath,
+        note: $("pNote").value.trim(),
+        variants
+      };
+      if (editIndex >= 0) catalog.products[editIndex] = item;
+      else catalog.products.unshift(item);
+
+      $("editOverlay").classList.remove("open");
+      setDirty(true);
+      renderList();
+    });
+
+    // Publish all pending images + products.json to GitHub
+    $("publishBtn").addEventListener("click", async () => {
+      const branch = $("ghBranch").value.trim() || "main";
+      const btn = $("publishBtn");
+      btn.disabled = true;
+      btn.textContent = "Publishing…";
+      try {
+        // 1. Upload any new/changed images
+        for (const [imgPath, b64] of Object.entries(pendingImages)) {
+          let existingSha;
+          try {
+            const existing = await ghFetch(`${encodeURI(imgPath)}?ref=${encodeURIComponent(branch)}`);
+            existingSha = existing.sha;
+          } catch (_) {}
+          await ghFetch(encodeURI(imgPath), {
+            method: "PUT",
+            body: JSON.stringify({
+              message: `Upload product image ${imgPath}`,
+              content: b64,
+              branch,
+              ...(existingSha ? { sha: existingSha } : {})
+            })
+          });
+        }
+
+        // 2. Upload products.json
+        const jsonStr = JSON.stringify(catalog, null, 2);
+        const contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        const res = await ghFetch("products.json", {
+          method: "PUT",
+          body: JSON.stringify({
+            message: "Update catalog via Shiv Traders Admin",
+            content: contentB64,
+            sha: fileSha,
+            branch
+          })
+        });
+        fileSha = res.content.sha;
+        pendingImages = {};
+        setDirty(false);
+        showStatus("Published! Cloudflare Pages will update your live site in ~30 seconds.", "ok");
+      } catch (e) {
+        showStatus("Publish failed: " + e.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save & Publish";
+      }
+    });
+
+    function esc(s) {
+      const d = document.createElement("div");
+      d.textContent = s || "";
+      return d.innerHTML;
+    }
+
+    // Auto-connect if token already saved
+    if ($("ghToken").value.trim()) loadFromGitHub();
+  </script>
+</body>
+</html>

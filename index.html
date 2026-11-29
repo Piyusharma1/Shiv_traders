@@ -784,7 +784,7 @@
        Each product: { name, category, image, note }
        image path is relative to this HTML file.
        ═══════════════════════════════════════════════════════ */
-    const PRODUCTS = [
+    let PRODUCTS = [
       // ═══════════════════════════════════════════════════════
       // 1. MINI PUMP SPARE PARTS
       // ═══════════════════════════════════════════════════════
@@ -879,7 +879,7 @@
     /* ═══════════════════════════════════════════════════════
        APP
        ═══════════════════════════════════════════════════════ */
-    const CATEGORIES = [
+    let CATEGORIES = [
       "All",
       "Mini Pump Spare Parts",
       "Starter Spare Parts",
@@ -1072,6 +1072,19 @@
     // ── Init ──
     render();
     updateContact();
+
+    if (location.protocol !== "file:") {
+      fetch("products.json?t=" + Date.now(), { cache: "no-store" })
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (data && Array.isArray(data.products)) {
+            if (Array.isArray(data.categories)) CATEGORIES = data.categories;
+            PRODUCTS = data.products;
+            render();
+          }
+        })
+        .catch(() => {});
+    }
   </script>
 </body>
 

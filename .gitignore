@@ -2,6 +2,8 @@
 *
 !.gitignore
 !index.html
+!admin.html
+!products.json
 !photos/
 !photos/**
 
