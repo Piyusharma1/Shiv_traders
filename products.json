@@ -422,22 +422,48 @@
     {
       "name": "No Volt Coil",
       "category": "Starter Spare Parts",
-      "image": "photos/LK/LK KIT.webp",
+      "image": "photos/LK/NO VOLT COIL.webp",
       "note": "",
       "variants": [
         "220/440 Volt Coil",
-        "180/240 Volt Coil",
+        "180/240 Volt Coil"
+      ]
+    },
+    {
+      "name": "No Volt Coil (Molding)",
+      "category": "Starter Spare Parts",
+      "image": "photos/LK/LK KIT.webp",
+      "note": "",
+      "variants": [
         "220/440 Volt Coil (Molding)",
         "180/240 Volt Coil (Molding)"
       ]
     },
     {
-      "name": "Heavy Patti Set",
+      "name": "8 MM Patti Kit",
       "category": "Starter Spare Parts",
       "image": "photos/LK/PATTI KIT.webp",
       "note": "",
       "variants": [
-        "Heavy Patti Set"
+        "8 MM Patti Kit"
+      ]
+    },
+    {
+      "name": "10 MM Heavy Patti Set",
+      "category": "Starter Spare Parts",
+      "image": "photos/LK/10 MM HEAVY PATTI SET.webp",
+      "note": "",
+      "variants": [
+        "10 MM Heavy Patti Set"
+      ]
+    },
+    {
+      "name": "10 MM Copper Heavy Patti Set",
+      "category": "Starter Spare Parts",
+      "image": "photos/LK/10 MM COPPER HEAVY PATTI SET.webp",
+      "note": "",
+      "variants": [
+        "10 MM Copper Heavy Patti Set"
       ]
     },
     {
@@ -500,8 +526,16 @@
       "image": "photos/LK/MK KIT.webp",
       "note": "",
       "variants": [
-        "Back Lite Base No. 10 Set",
         "Back Lite Base (Heavy / Standard)"
+      ]
+    },
+    {
+      "name": "Back Lite Base No. 10 Set",
+      "category": "Starter Spare Parts",
+      "image": "photos/LK/BACK LITE BASE NO. 10 SET.webp",
+      "note": "",
+      "variants": [
+        "Back Lite Base No. 10 Set"
       ]
     },
     {
